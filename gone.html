@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Gone!: a Telegram bot that sells your things on eBay for you. Built at TES Startup Weekend 2026.">
+    <meta name="author" content="Mikey Dunne">
+    <title>Gone! | Mikey Dunne</title>
+    <!-- External stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Site header -->
+    <header class="site-header">
+        <!-- .container centres the content and limits its width -->
+        <div class="container header-inner">
+            <a class="logo" href="index.html">Mikey Dunne</a>
+            <nav class="site-nav" aria-label="Main navigation">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="work.html" aria-current="page">Work</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <!-- CV opens as a PDF in a new tab -->
+                    <li><a class="nav-cv" href="media/Mikey_Dunne_CV.pdf" target="_blank" rel="noopener">CV</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <main class="gone">
+            <!-- ===== Case study intro ===== -->
+            <section class="section">
+                <p class="eyebrow dot"><a href="work.html">Work</a> · Hackathon · TES Startup Weekend 2026</p>
+                <span class="status">Built in a weekend · 28–29 November 2026</span>
+                <h1>Gone! Send a photo. <span class="accent-word">It’s gone.</span></h1>
+                <p class="intro-left">A Telegram bot that sells your unused things on eBay for you. Send it a few photos and it identifies the item, checks what similar ones actually sold for, writes the listing and, once you approve, lists it on eBay and lowers the price over time, never below your minimum.</p>
+
+                <!-- Everything a visitor can open, even when the bot itself is offline -->
+                <ul class="link-row" aria-label="Gone! links">
+                    <li><a class="button" href="https://mikehub001.github.io/gone-landing/" target="_blank" rel="noopener">Visit the landing page</a></li>
+                    <li><a class="button button-outline" href="https://docs.google.com/presentation/d/1G48xfTvS4cVDwv1ym9IZAC52xvLFRgdGi8cKzgIDEmY/edit?usp=sharing" target="_blank" rel="noopener">Pitch deck</a></li>
+                    <li><a class="button button-outline" href="https://github.com/17cy/Gone-" target="_blank" rel="noopener">Code on GitHub</a></li>
+                    <!-- TODO: replace # with the research paper link (PDF in media/ or a shared Google Doc) -->
+                    <li><a class="button button-outline" href="#research">Research paper</a></li>
+                    <!-- TODO: replace # with the shared Claude Code chat link -->
+                    <li><a class="button button-outline" href="#how-we-built-it">How we built it</a></li>
+                </ul>
+            </section>
+
+            <!-- Linked screenshot of the live landing page -->
+            <figure class="media gone-hero">
+                <a class="preview-link" href="https://mikehub001.github.io/gone-landing/" target="_blank" rel="noopener">
+                    <img src="media/gone-landing.png" alt="The Gone! landing page: the headline 'Send a photo. It's gone.' beside an example Telegram chat where the bot prices a pair of Sony headphones and asks the user to approve the listing">
+                </a>
+                <figcaption>The live landing page, which I designed and built. Click to open it.</figcaption>
+            </figure>
+
+            <!-- ===== The brief ===== -->
+            <section class="project accent-gone">
+                <div>
+                    <p class="eyebrow">The brief</p>
+                    <h2>An AI that does the job, not just helps</h2>
+                    <p>TES Startup Weekend asked teams to build consumer software that takes a real action for people, with the person approving the key step, and that does one job better than a general AI assistant.</p>
+                </div>
+                <dl class="details">
+                    <dt>Who it’s for</dt>
+                    <dd>People with a drawer of things they keep meaning to sell “someday”.</dd>
+                    <dt>The job they hate</dt>
+                    <dd>Photographing, pricing, writing the listing, and then watching and lowering the price for weeks.</dd>
+                    <dt>Why not a general assistant?</dt>
+                    <dd>Gone! is an expert in one job: it prices from real sold listings, works in the background for weeks, and never goes below your minimum.</dd>
+                </dl>
+            </section>
+
+            <!-- ===== How it works: the workflow as numbered steps ===== -->
+            <section class="section">
+                <p class="eyebrow">How it works</p>
+                <h2>From photo to sold, with you approving</h2>
+                <ol class="steps">
+                    <li><h3>Send photos</h3><p>The bot identifies the item, its condition and any defects.</p></li>
+                    <li><h3>Answer up to 3 questions</h3><p>Only what eBay needs and the photos don’t show.</p></li>
+                    <li><h3>Pick a price</h3><p>Three suggestions based on real sold listings, plus your minimum.</p></li>
+                    <li><h3>Approve the listing</h3><p>Nothing goes live until you tap Approve and publish.</p></li>
+                    <li><h3>It lists on eBay</h3><p>The agent fills the eBay form in a real browser.</p></li>
+                    <li><h3>It keeps selling</h3><p>Lowers the price on a schedule and recommends how to answer offers.</p></li>
+                </ol>
+            </section>
+
+            <!-- ===== Design decisions ===== -->
+            <section class="project accent-gone">
+                <div>
+                    <p class="eyebrow">Design decisions</p>
+                    <h2>Trust before automation</h2>
+                    <p>Selling someone’s belongings is high stakes, so the product was designed around keeping the person in control.</p>
+                </div>
+                <ul class="checklist">
+                    <li><b>The person approves every listing.</b> Nothing is published without their tap.</li>
+                    <li><b>AI writes words; code sets prices.</b> Every price comes from sold-listing data and fixed rules, never from the AI.</li>
+                    <li><b>Never below the minimum.</b> On edits, repricing and offers.</li>
+                    <li><b>No login automation.</b> The person logs in to eBay themselves; the bot stops if it meets a sign-in page.</li>
+                    <li><b>Honest demo.</b> Anything simulated, like buyer offers, is labelled “(simulated)”.</li>
+                </ul>
+            </section>
+
+            <!-- ===== Demo ===== -->
+            <section class="project accent-gone" id="demo">
+                <div>
+                    <p class="eyebrow">Demo</p>
+                    <h2>See it working</h2>
+                    <p>The bot lists through a logged-in eBay session in Chrome on a team member’s laptop, so it’s only online during demos. This recording shows the full flow, from photos to a live listing.</p>
+                    <p><a href="https://t.me/done_selling_bot" target="_blank" rel="noopener">Open the bot in Telegram</a> (responds when it’s online)</p>
+                </div>
+                <figure class="media">
+                    <!-- TODO: add the screen recording as media/gone-demo.mp4 -->
+                    <video controls preload="metadata" poster="media/gone-landing.png">
+                        <source src="media/gone-demo.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <figcaption>Demo recording of the full flow.</figcaption>
+                </figure>
+            </section>
+
+            <!-- ===== Team and my role ===== -->
+            <section class="project accent-gone" id="my-role">
+                <div>
+                    <p class="eyebrow">Team</p>
+                    <h2>My role</h2>
+                    <!-- TODO: rewrite in your own words and add teammates' names -->
+                    <p>[Your words] I designed and built the public landing page, including the Telegram onboarding for people who have never used it, and the QR code that opens the bot. [Add: pitch, research, user testing, anything else you did.]</p>
+                    <p>The bot itself was built by [teammate’s name]. Team: [names].</p>
+                </div>
+                <dl class="details">
+                    <dt>Built with</dt>
+                    <dd>TypeScript, Telegram (grammY), Claude (Anthropic API), Apify for sold-listing data, Supabase, and Chrome automation for eBay.</dd>
+                    <dt>Landing page</dt>
+                    <dd>HTML, CSS and JavaScript, hosted on GitHub Pages. <a href="https://github.com/mikehub001/gone-landing" target="_blank" rel="noopener">Landing page code</a>.</dd>
+                </dl>
+            </section>
+
+            <!-- ===== Research and process ===== -->
+            <section class="project accent-gone" id="research">
+                <div>
+                    <p class="eyebrow">Research</p>
+                    <h2>Research paper</h2>
+                    <!-- TODO: one or two lines on what the research covered, and the link -->
+                    <p>[What the research covered.] <a href="#research">Read the research paper</a></p>
+                </div>
+                <div id="how-we-built-it">
+                    <p class="eyebrow">Process</p>
+                    <h2>How we built it</h2>
+                    <!-- TODO: link the shared Claude Code chat -->
+                    <p>We built Gone! in a weekend with AI-assisted coding in Claude Code. The full working session is shared here, so you can see how the product came together. <a href="#how-we-built-it">Read the Claude Code session</a></p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Site footer -->
+        <footer class="site-footer">
+            <p>&copy; 2026 Mikey Dunne</p>
+            <p><a href="https://github.com/mikehub001">GitHub</a> · <a href="contact.html">Get in touch</a></p>
+        </footer>
+
+    </div>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Portfolio of Mikey Dunne: interactive, sound and spatial design work.">
+    <meta name="author" content="Mikey Dunne">
+    <title>Mikey Dunne | Interactive Digital Media</title>
+    <!-- External stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Site header -->
+    <header class="site-header">
+        <!-- .container centres the content and limits its width -->
+        <div class="container header-inner">
+            <a class="logo" href="index.html">Mikey Dunne</a>
+            <nav class="site-nav" aria-label="Main navigation">
+                <ul>
+                    <li><a href="index.html" aria-current="page">Home</a></li>
+                    <li><a href="work.html">Work</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <!-- CV opens as a PDF in a new tab -->
+                    <li><a class="nav-cv" href="media/Mikey_Dunne_CV.pdf" target="_blank" rel="noopener">CV</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <main>
+            <!-- Hero, one centred statement, then the disciplines as pills -->
+            <section class="hero">
+                <p class="eyebrow dot">Interactive Digital Media · Trinity College Dublin</p>
+                <!-- span.accent-word, the one italic, coloured word  -->
+                <h1>Design that starts with <span class="accent-word">people.</span></h1>
+                <p class="intro">Hi, I'm Mikey. I'm doing an MSc in Interactive Digital Media at Trinity, after a degree in Digital Arts &amp; Technology and a year in tech consulting at Deloitte. I make things people can explore: podcasts, short films, games and interactive spaces. Right now I'm building Identity Hotel, a calmer, more personal alternative to social media.</p>
+
+                <!-- What I work with, so each dot matches a project colour -->
+                <ul class="pills">
+                    <li class="p-hotel">Spatial design</li>
+                    <li class="p-podcast">Sound</li>
+                    <li class="p-video">Video</li>
+                    <li class="p-maze">Games</li>
+                    <li class="p-code">Code</li>
+                </ul>
+
+                <a class="button" href="work.html">View my work</a>
+            </section>
+
+            <!-- Featured projects -->
+            <section class="section">
+                <p class="eyebrow">Selected work</p>
+                <h2>Featured <span class="accent-word">projects</span></h2>
+
+                <div class="card-grid">
+                    <!-- Card 1, Identity Hotel -->
+                    <article class="card accent-hotel">
+                        <img src="media/hotel-concept.png" alt="Hand-drawn sketch of a hotel cross-section with labelled floors and rooms">
+                        <div class="card-body">
+                            <span class="tag">Research · Spatial</span>
+                            <h3><a href="work.html#identity-hotel">Identity Hotel</a></h3>
+                            <p>A hotel of rooms that hold memories and ideas, where you get to know someone by exploring, not by counting likes.</p>
+                        </div>
+                    </article>
+
+                    <!-- Card 2, Podcast -->
+                    <article class="card accent-podcast">
+                        <img src="media/podcast-cover.jpg" alt="Rewind the Turntables podcast logo">
+                        <div class="card-body">
+                            <span class="tag">Sound</span>
+                            <h3><a href="work.html#podcast">Rewind the Turntables</a></h3>
+                            <p>A three-episode podcast: researched, recorded and edited during my undergraduate degree.</p>
+                        </div>
+                    </article>
+
+                    <!-- Card 3, Gone! (hackathon) -->
+                    <article class="card accent-gone">
+                        <img src="media/gone-landing.png" alt="The Gone! landing page, with the headline 'Send a photo. It's gone.'">
+                        <div class="card-body">
+                            <span class="tag">Hackathon · Product</span>
+                            <h3><a href="gone.html">Gone!</a></h3>
+                            <p>A Telegram bot that sells your things on eBay for you, built in a weekend at TES Startup Weekend 2026.</p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </main>
+
+        <!-- Site footer -->
+        <footer class="site-footer">
+            <p>&copy; 2026 Mikey Dunne</p>
+            <p><a href="https://github.com/mikehub001">GitHub</a> · <a href="contact.html">Get in touch</a></p>
+        </footer>
+
+    </div>
+</body>
+</html>
