@@ -3,16 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Portfolio of Mikey Dunne: interactive, sound and spatial design work.">
-    <meta name="author" content="Mikey Dunne">
     <title>Mikey Dunne | Interactive Digital Media</title>
-    <!-- External stylesheet -->
+    <meta name="description" content="Portfolio of Mikey Dunne: interactive, sound and spatial design work by an MSc Interactive Digital Media student at Trinity College Dublin.">
+    <meta name="author" content="Mikey Dunne">
+    <link rel="canonical" href="https://mikehub001.github.io/portfolio_v2/">
+    <!-- Link previews (Open Graph and X/Twitter) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Mikey Dunne">
+    <meta property="og:title" content="Mikey Dunne | Interactive Digital Media">
+    <meta property="og:description" content="Design that starts with people: interactive, sound and spatial design work.">
+    <meta property="og:url" content="https://mikehub001.github.io/portfolio_v2/">
+    <meta property="og:image" content="https://mikehub001.github.io/portfolio_v2/media/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Mikey Dunne, Interactive Digital Media portfolio">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#9cada7">
+    <!-- Icons -->
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <!-- Fonts used above the fold load first -->
+    <link rel="preload" href="fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/montserrat-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <!-- Site header -->
+    <!-- First stop for keyboard users: skips the navigation -->
+    <a class="skip-link" href="#main">Skip to content</a>
+
     <header class="site-header">
-        <!-- .container centres the content and limits its width -->
         <div class="container header-inner">
             <a class="logo" href="index.html">Mikey Dunne</a>
             <nav class="site-nav" aria-label="Main navigation">
@@ -21,8 +41,7 @@
                     <li><a href="work.html">Work</a></li>
                     <li><a href="about.html">About</a></li>
                     <li><a href="contact.html">Contact</a></li>
-                    <!-- CV opens as a PDF in a new tab -->
-                    <li><a class="nav-cv" href="media/Mikey_Dunne_CV.pdf" target="_blank" rel="noopener">CV</a></li>
+                    <li><a class="nav-cv" href="media/Mikey_Dunne_CV.pdf" target="_blank" rel="noopener">CV<span class="visually-hidden"> (PDF, opens in new tab)</span></a></li>
                 </ul>
             </nav>
         </div>
@@ -30,69 +49,85 @@
 
     <div class="container">
 
-        <main>
-            <!-- Hero, one centred statement, then the disciplines as pills -->
-            <section class="hero">
+        <main id="main" tabindex="-1">
+            <!-- Hero: one centred statement -->
+            <section class="hero" aria-labelledby="hero-title">
                 <p class="eyebrow dot">Interactive Digital Media · Trinity College Dublin</p>
-                <!-- span.accent-word, the one italic, coloured word  -->
-                <h1>Design that starts with <span class="accent-word">people.</span></h1>
+                <h1 id="hero-title">Design that starts with <span class="accent-word">people.</span></h1>
                 <p class="intro">Hi, I'm Mikey. I'm doing an MSc in Interactive Digital Media at Trinity, after a degree in Digital Arts &amp; Technology and a year in tech consulting at Deloitte. I make things people can explore: podcasts, short films, games and interactive spaces. Right now I'm building Identity Hotel, a calmer, more personal alternative to social media.</p>
 
-                <!-- What I work with, so each dot matches a project colour -->
-                <ul class="pills">
-                    <li class="p-hotel">Spatial design</li>
-                    <li class="p-podcast">Sound</li>
-                    <li class="p-video">Video</li>
-                    <li class="p-maze">Games</li>
-                    <li class="p-code">Code</li>
+                <!-- What I work with. Plain labels, not buttons: each dot is a project's room colour -->
+                <h2 class="visually-hidden">What I work with</h2>
+                <ul class="discipline-list">
+                    <li class="room-hotel">Spatial design</li>
+                    <li class="room-podcast">Sound</li>
+                    <li class="room-video">Video</li>
+                    <li class="room-maze">Games</li>
+                    <li class="room-gone">Code</li>
                 </ul>
 
                 <a class="button" href="work.html">View my work</a>
             </section>
 
-            <!-- Featured projects -->
-            <section class="section">
+            <!-- Featured projects: each whole card is a link -->
+            <section class="section" aria-labelledby="featured-title">
                 <p class="eyebrow">Selected work</p>
-                <h2>Featured <span class="accent-word">projects</span></h2>
+                <h2 id="featured-title">Featured <span class="accent-word">projects</span></h2>
 
-                <div class="card-grid">
-                    <!-- Card 1, Identity Hotel -->
-                    <article class="card accent-hotel">
-                        <img src="media/hotel-concept.png" alt="Hand-drawn sketch of a hotel cross-section with labelled floors and rooms">
+                <ul class="card-grid">
+                    <li class="card room-hotel">
+                        <picture>
+                            <source type="image/avif" srcset="media/hotel-concept-480.avif 480w, media/hotel-concept-864.avif 864w" sizes="(max-width: 750px) 100vw, 350px">
+                            <source type="image/webp" srcset="media/hotel-concept-480.webp 480w, media/hotel-concept-864.webp 864w" sizes="(max-width: 750px) 100vw, 350px">
+                            <img src="media/hotel-concept-864.jpg" width="864" height="1821" alt="Hand-drawn sketch of a hotel cross-section with labelled floors and rooms" decoding="async">
+                        </picture>
                         <div class="card-body">
                             <span class="tag">Research · Spatial</span>
-                            <h3><a href="work.html#identity-hotel">Identity Hotel</a></h3>
+                            <h3><a href="identity-hotel.html">Identity Hotel</a></h3>
                             <p>A hotel of rooms that hold memories and ideas, where you get to know someone by exploring, not by counting likes.</p>
+                            <span class="card-more" aria-hidden="true">Read the case study →</span>
                         </div>
-                    </article>
+                    </li>
 
-                    <!-- Card 2, Podcast -->
-                    <article class="card accent-podcast">
-                        <img src="media/podcast-cover.jpg" alt="Rewind the Turntables podcast logo">
+                    <li class="card room-podcast">
+                        <picture>
+                            <source type="image/avif" srcset="media/podcast-cover-480.avif 480w, media/podcast-cover-900.avif 900w" sizes="(max-width: 750px) 100vw, 350px">
+                            <source type="image/webp" srcset="media/podcast-cover-480.webp 480w, media/podcast-cover-900.webp 900w" sizes="(max-width: 750px) 100vw, 350px">
+                            <img src="media/podcast-cover-900.jpg" width="900" height="900" alt="Rewind the Turntables podcast logo" decoding="async">
+                        </picture>
                         <div class="card-body">
                             <span class="tag">Sound</span>
                             <h3><a href="work.html#podcast">Rewind the Turntables</a></h3>
                             <p>A three-episode podcast: researched, recorded and edited during my undergraduate degree.</p>
+                            <span class="card-more" aria-hidden="true">Listen →</span>
                         </div>
-                    </article>
+                    </li>
 
-                    <!-- Card 3, Gone! (hackathon) -->
-                    <article class="card accent-gone">
-                        <img src="media/gone-landing.png" alt="The Gone! landing page, with the headline 'Send a photo. It's gone.'">
+                    <li class="card room-gone">
+                        <picture>
+                            <source type="image/avif" srcset="media/gone-landing-640.avif 640w, media/gone-landing-1200.avif 1200w" sizes="(max-width: 750px) 100vw, 350px">
+                            <source type="image/webp" srcset="media/gone-landing-640.webp 640w, media/gone-landing-1200.webp 1200w" sizes="(max-width: 750px) 100vw, 350px">
+                            <img src="media/gone-landing-1200.jpg" width="1200" height="750" alt="The Gone! landing page, with the headline 'Send a photo. It's gone.'" decoding="async">
+                        </picture>
                         <div class="card-body">
                             <span class="tag">Hackathon · Product</span>
                             <h3><a href="gone.html">Gone!</a></h3>
                             <p>A Telegram bot that sells your things on eBay for you, built in a weekend at TES Startup Weekend 2026.</p>
+                            <span class="card-more" aria-hidden="true">Read the case study →</span>
                         </div>
-                    </article>
-                </div>
+                    </li>
+                </ul>
             </section>
         </main>
 
-        <!-- Site footer -->
         <footer class="site-footer">
             <p>&copy; 2026 Mikey Dunne</p>
-            <p><a href="https://github.com/mikehub001">GitHub</a> · <a href="contact.html">Get in touch</a></p>
+            <ul class="footer-links">
+                <li><a href="https://github.com/mikehub001">GitHub</a></li>
+                <li><a href="about.html#about-this-site">About this site</a></li>
+                <li><a href="accessibility.html">Accessibility</a></li>
+                <li><a href="contact.html">Get in touch</a></li>
+            </ul>
         </footer>
 
     </div>

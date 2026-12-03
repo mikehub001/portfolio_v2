@@ -3,16 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="About Mikey Dunne: background, skills and interests.">
-    <meta name="author" content="Mikey Dunne">
     <title>About | Mikey Dunne</title>
-    <!-- External stylesheet used by every page -->
+    <meta name="description" content="About Mikey Dunne: MSc Interactive Digital Media student at Trinity College Dublin, former Deloitte technology consultant, and how this site was designed.">
+    <meta name="author" content="Mikey Dunne">
+    <link rel="canonical" href="https://mikehub001.github.io/portfolio_v2/about.html">
+    <meta property="og:type" content="profile">
+    <meta property="og:site_name" content="Mikey Dunne">
+    <meta property="og:title" content="About | Mikey Dunne">
+    <meta property="og:description" content="MSc Interactive Digital Media at Trinity College Dublin, after Digital Arts &amp; Technology and a year at Deloitte.">
+    <meta property="og:url" content="https://mikehub001.github.io/portfolio_v2/about.html">
+    <meta property="og:image" content="https://mikehub001.github.io/portfolio_v2/media/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Mikey Dunne, Interactive Digital Media portfolio">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#9cada7">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="preload" href="fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/montserrat-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <!-- Site header -->
+    <a class="skip-link" href="#main">Skip to content</a>
+
     <header class="site-header">
-        <!-- .container centres the content and limits its width -->
         <div class="container header-inner">
             <a class="logo" href="index.html">Mikey Dunne</a>
             <nav class="site-nav" aria-label="Main navigation">
@@ -21,8 +37,7 @@
                     <li><a href="work.html">Work</a></li>
                     <li><a href="about.html" aria-current="page">About</a></li>
                     <li><a href="contact.html">Contact</a></li>
-                    <!-- CV opens as a PDF in a new tab -->
-                    <li><a class="nav-cv" href="media/Mikey_Dunne_CV.pdf" target="_blank" rel="noopener">CV</a></li>
+                    <li><a class="nav-cv" href="media/Mikey_Dunne_CV.pdf" target="_blank" rel="noopener">CV<span class="visually-hidden"> (PDF, opens in new tab)</span></a></li>
                 </ul>
             </nav>
         </div>
@@ -30,28 +45,30 @@
 
     <div class="container">
 
-        <main>
-            <!-- Two columns, photo on the left, text on the right -->
-            <section class="about">
-                <img src="media/portrait.jpg" alt="Portrait of Mikey Dunne">
+        <main id="main" tabindex="-1">
+            <!-- Two columns: photo on the left, text on the right -->
+            <section class="about" aria-labelledby="about-title">
+                <picture>
+                    <source type="image/avif" srcset="media/portrait-400.avif 400w, media/portrait-800.avif 800w" sizes="(max-width: 768px) 220px, 320px">
+                    <source type="image/webp" srcset="media/portrait-400.webp 400w, media/portrait-800.webp 800w" sizes="(max-width: 768px) 220px, 320px">
+                    <img src="media/portrait-800.jpg" width="800" height="800" alt="Portrait of Mikey Dunne" decoding="async" fetchpriority="high">
+                </picture>
                 <div>
                     <p class="eyebrow dot">About</p>
-                    <h1>Hi, <span class="accent-word">Mikey here.</span></h1>
-                    <p>Previous technology consultant and digital arts & technology graduate, now studying MSc Interactive Digital Media at Trinity College Dublin. Interested in designing interactive experiences with a focus on the effect the design has on users</p>
-                    <p>Throughout my previous roles, in technology and services, my interests lie ultimately on creating positive experiences for the people interacting with the product or service I was involved with, one that sustainably respects their time and attention.</p>
+                    <h1 id="about-title">Hi, <span class="accent-word">Mikey here.</span></h1>
+                    <p>I’m a former technology consultant and a Digital Arts &amp; Technology graduate, now studying for an MSc in Interactive Digital Media at Trinity College Dublin. I’m interested in designing interactive experiences, with a focus on the effect a design has on the people using it.</p>
+                    <p>In every role so far, in technology and in services, what I’ve cared about most is creating positive experiences for the people using the product or service: ones that respect their time and attention.</p>
 
-                    <!-- short version to save time -->
                     <h2>At a glance</h2>
                     <ul class="timeline">
-                        <li><span class="when">2026 - 2027</span><span><strong>MSc Interactive Digital Media</strong>, Trinity College Dublin. Research project: a spatial alternative to social media feeds.</span></li>
-                        <li><span class="when">2024 - 2025</span><span><strong>Technology Consulting Analyst</strong>, Deloitte. SAP S/4HANA implementation, client workshops and the Office of GenAI.</span></li>
+                        <li><span class="when">2026 – 2027</span><span><strong>MSc Interactive Digital Media</strong>, Trinity College Dublin. Research project: a spatial alternative to social media feeds.</span></li>
+                        <li><span class="when">2024 – 2025</span><span><strong>Technology Consulting Analyst</strong>, Deloitte. SAP S/4HANA implementation, client workshops and the Office of GenAI.</span></li>
                         <li><span class="when">2022</span><span><strong>Digital Intern</strong>, Aras na Gael, Galway. Digital interface advice, social media, event posters and ads.</span></li>
-                        <li><span class="when">2019 - 2023</span><span><strong>BA Digital Arts &amp; Technology with Economics</strong>, University of Galway (2.1).</span></li>
+                        <li><span class="when">2019 – 2023</span><span><strong>BA Digital Arts &amp; Technology with Economics</strong>, University of Galway (2.1).</span></li>
                         <li><span class="when">Along the way</span><span>Hospitality and outdoor work in Ireland, the USA, Canada and Australia. Marathons for charity.</span></li>
                     </ul>
 
                     <h2>Software</h2>
-                    <!-- List of software skills -->
                     <ul class="skills">
                         <li>Figma</li>
                         <li>Unity</li>
@@ -67,17 +84,48 @@
                         <li>Arduino</li>
                     </ul>
 
-                    <!-- Full CV as a PDF, plus a route to get in touch -->
-                    <a class="button" href="media/Mikey_Dunne_CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
-                    <a class="button button-outline" href="contact.html">Get in touch</a>
+                    <ul class="link-row">
+                        <li><a class="button" href="media/Mikey_Dunne_CV.pdf" target="_blank" rel="noopener">Download CV<span class="visually-hidden"> (PDF, opens in new tab)</span></a></li>
+                        <li><a class="button button-outline" href="contact.html">Get in touch</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- ===== About this site: the short design rationale ===== -->
+            <section class="case-section first" id="about-this-site" aria-labelledby="site-title">
+                <div>
+                    <p class="eyebrow">About this site</p>
+                    <h2 id="site-title">A hotel of <span class="accent-word">rooms.</span></h2>
+                </div>
+                <div>
+                    <p><b>Concept.</b> Like my research project, the site is a building: a calm frame taken from my CV, with each project as a room in its own colour. That’s why projects are numbered as rooms.</p>
+                    <p><b>Colour.</b> Every colour has one job, so it can be read without explanation:</p>
+                    <ul class="swatches">
+                        <li class="sw-brand">Navy: my name and headings, from my CV</li>
+                        <li class="sw-band">Sage: the header band, from my CV</li>
+                        <li class="sw-ink">Slate: body text, from my CV</li>
+                        <li class="sw-action">Blue: only things you can click</li>
+                        <li class="sw-success">Green: something worked</li>
+                        <li class="sw-error">Red: something needs fixing</li>
+                        <li class="sw-warning">Amber: worth knowing first</li>
+                        <li class="sw-rooms">Room colours: one per project</li>
+                    </ul>
+                    <p><b>Type.</b> Montserrat for headings and Lato for text, the pair on my CV. One word per heading is set in Instrument Serif italic, a human, hand-made note in an otherwise structured layout.</p>
+                    <p><b>Grid and spacing.</b> A 1100px content width, two columns for projects and case studies that become one column on phones, and spacing from an 8px scale, so gaps repeat and the pages feel related.</p>
+                    <p><b>Motion.</b> Short and purposeful: cards lift when you can open them, and pages fade in. It’s all switched off if your device asks for reduced motion.</p>
+                    <p><b>Built with</b> HTML5, one CSS file and a little JavaScript for the work filter and the contact form. Read the <a href="accessibility.html">accessibility statement</a>.</p>
                 </div>
             </section>
         </main>
 
-        <!-- Site footer (same on every page) -->
         <footer class="site-footer">
             <p>&copy; 2026 Mikey Dunne</p>
-            <p><a href="https://github.com/mikehub001">GitHub</a> · <a href="contact.html">Get in touch</a></p>
+            <ul class="footer-links">
+                <li><a href="https://github.com/mikehub001">GitHub</a></li>
+                <li><a href="about.html#about-this-site">About this site</a></li>
+                <li><a href="accessibility.html">Accessibility</a></li>
+                <li><a href="contact.html">Get in touch</a></li>
+            </ul>
         </footer>
 
     </div>

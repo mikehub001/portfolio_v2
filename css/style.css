@@ -1,80 +1,202 @@
+/* =========================================================
+   Mikey Dunne – portfolio stylesheet
+   One external stylesheet for every page.
 
-/* ---------- 1. Fonts and colour variables ---------- */
+   Design rationale (short version; the full one is in README.md):
+   - Concept: "a hotel of rooms". Each project is a room with its
+     own colour, inside a calm building taken from my CV.
+   - Colour: every colour has one job. Navy and sage come from my CV.
+     Blue only ever means "you can click this". Green, red and amber
+     only ever mean success, error and warning.
+   - Type: Montserrat for headings and Lato for text (both from my CV),
+     with Instrument Serif italic for one accent word per heading.
+   - Space: an 8px-based scale, so gaps repeat and the page has rhythm.
+   - Motion: short and purposeful (hover, focus, page fade), and
+     switched off for people who ask for reduced motion.
+   ========================================================= */
 
-/* Google Fonts loaded here (not in the HTML) so the site
-   still uses a single external stylesheet.
-   Montserrat = headings, Lato = body text (both echo my CV),
-   Instrument Serif (italic) = the occasional accent word and numbers. */
-@import url("https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap");
 
-/* Colours stored once as variables so they stay consistent.
-   Each project has its own accent colour, to add to an otherwise calm, professional base. */
-:root {
-    /* Base palette taken from my CV, so CV and website match */
-    --paper: #f4f5f2;      /* soft off-white background */
-    --sage: #9cada7;       /* CV header green – used for the site header */
-    --sage-dark: #4f6f68;  /* deeper sage for text accents (readable on white) */
-    --navy: #163853;       /* CV dark blue – logo and buttons */
-    --ink: #323b4c;        /* CV slate – main text */
-    --muted: #5d6573;      /* secondary text */
-    --line: #e4e4e4;       /* CV light grey – borders */
+/* ---------- 1. Fonts (self-hosted, so nothing blocks the first paint) ---------- */
 
-    /* Project colours: muted, earthy tones that sit with the sage. */
-    --hotel: #4f6f68;      /* deep sage   – Identity Hotel */
-    --podcast: #b5523b;    /* terracotta  – Podcast */
-    --video: #9a6b12;      /* ochre       – Art video */
-    --aran: #2f7480;       /* sea teal    – Aran Islands */
-    --maze: #3d5a8c;       /* slate blue  – 3D maze */
-    --code: #8a4f7d;       /* plum        – Interactive piece */
+@font-face {
+    font-family: "Lato";
+    src: url("../fonts/lato-latin-400-normal.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Lato";
+    src: url("../fonts/lato-latin-700-normal.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Montserrat";
+    src: url("../fonts/montserrat-latin-600-normal.woff2") format("woff2");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Instrument Serif";
+    src: url("../fonts/instrument-serif-latin-400-italic.woff2") format("woff2");
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
 }
 
 
-/* ---------- 2. Base styles ---------- */
+/* ---------- 2. Design tokens ---------- */
 
-/* Width and height include padding and border,
-   so boxes are the size we set them to. */
+:root {
+    /* Neutrals: the building. Taken from my CV so CV and site match. */
+    --color-paper: #f4f5f2;        /* page background: soft off-white, calmer than pure white */
+    --color-surface: #ffffff;      /* cards and form fields sit one step forward */
+    --color-band: #9cada7;         /* CV header sage: the header band */
+    --color-line: #d9dcd6;         /* borders and dividers (decorative, not text) */
+
+    /* Text */
+    --color-brand: #163853;        /* CV heading navy: my name and headings. 11.1:1 on paper */
+    --color-ink: #323b4c;          /* CV slate: body text. 10.3:1 on paper */
+    --color-muted: #5d6573;        /* secondary text. 5.4:1 on paper */
+    --color-accent-word: #4f6f68;  /* deep sage for the italic accent word (large text). 5.0:1 */
+
+    /* Action: one colour, one meaning – "you can click this" */
+    --color-action: #1b5e8c;       /* links, buttons, focus ring. 6.3:1 on paper */
+    --color-action-strong: #123f5e;/* hover and pressed. 10.1:1 on paper */
+    --color-action-tint: #e3edf5;  /* hover wash behind outlined buttons */
+    --color-on-action: #ffffff;    /* text on an action fill. 6.9:1 */
+
+    /* Feedback: only ever used for these meanings */
+    --color-success: #2d6a3e;      /* 5.6:1 on its tint */
+    --color-success-bg: #e6f2ea;
+    --color-error: #b3261e;        /* 5.6:1 on its tint, 6.5:1 on white */
+    --color-error-bg: #fbeae8;
+    --color-warning: #8a5300;      /* 5.7:1 on its tint */
+    --color-warning-bg: #fdf1dc;
+    --color-field-edge: #8a919b;   /* form field border: 3.2:1 on white (WCAG 1.4.11) */
+
+    /* Rooms: one colour per project, chosen for what the project is.
+       Used for borders, dots and labels; all pass 4.5:1 on paper and white. */
+    --room-hotel: #4f6f68;    /* deep sage: calm, personal space (Identity Hotel) */
+    --room-podcast: #b5523b;  /* terracotta: the warmth of a voice (Rewind the Turntables) */
+    --room-video: #875d0f;    /* ochre: film light (Art video) */
+    --room-aran: #2f7480;     /* sea teal: the Atlantic around Inis Oírr (Aran Islands) */
+    --room-maze: #5f6368;     /* stone grey: maze walls (3D maze); not blue, so it can't read as a link */
+    --room-gone: #c2410c;     /* Gone!'s brand orange, darkened for contrast */
+
+    /* Type scale: ratio 1.25 from a 1.05rem body size */
+    --font-body: "Lato", Arial, Helvetica, sans-serif;
+    --font-heading: "Montserrat", Arial, sans-serif;
+    --font-accent: "Instrument Serif", Georgia, serif;
+    --step--1: 0.85rem;
+    --step-0: 1.05rem;
+    --step-1: 1.3rem;
+    --step-2: 1.65rem;
+    --step-3: 2.05rem;
+    --step-4: clamp(2.1rem, 1.5rem + 2.6vw, 3.2rem);
+    --step-5: clamp(2.5rem, 1.6rem + 4vw, 4.2rem);
+
+    /* Spacing scale: 8px based (0.5rem = 8px) */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2rem;
+    --space-7: 3rem;
+    --space-8: 4rem;
+    --space-9: 6rem;
+
+    /* Shape */
+    --radius-sm: 6px;
+    --radius-pill: 999px;
+    --border-room: 8px;
+
+    /* Motion */
+    --dur-fast: 150ms;
+    --dur-base: 250ms;
+    --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --shadow-lift: 0 10px 20px rgba(22, 56, 83, 0.15);
+
+    /* Layout */
+    --content-width: 1100px;
+    --text-width: 40em;
+}
+
+
+/* ---------- 3. Base ---------- */
+
 * {
     box-sizing: border-box;
 }
 
+html {
+    scroll-padding-top: var(--space-5);
+}
+
 body {
     margin: 0;
-    background-color: var(--paper);
-    color: var(--ink);
-    font-family: "Lato", Arial, Helvetica, sans-serif;
-    font-size: 1.05em;   /* em keeps text scalable for users who zoom */
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: var(--step-0);
     line-height: 1.6;
 }
 
 h1,
 h2,
 h3 {
-    font-family: "Montserrat", Arial, sans-serif;
+    font-family: var(--font-heading);
     font-weight: 600;
     line-height: 1.15;
-    color: var(--navy);
+    color: var(--color-brand);
 }
 
 h1 {
-    font-size: 3em;
-    margin: 0 0 0.3em;
+    font-size: var(--step-4);
+    margin: 0 0 var(--space-4);
 }
 
 h2 {
-    font-size: 2em;
-    margin: 0 0 0.5em;
+    font-size: var(--step-3);
+    margin: 0 0 var(--space-4);
 }
 
 h3 {
-    font-size: 1.3em;
-    margin: 0.6em 0 0.3em;
+    font-size: var(--step-1);
+    margin: var(--space-4) 0 var(--space-2);
 }
 
+p {
+    margin: 0 0 var(--space-4);
+}
+
+/* Links: always the action colour and always underlined,
+   so they never depend on colour alone */
 a {
-    color: var(--ink);
+    color: var(--color-action);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+    transition: color var(--dur-fast) var(--ease-out);
 }
 
-/* Images never overflow their container */
+a:hover {
+    color: var(--color-action-strong);
+    text-decoration-thickness: 2px;
+}
+
+/* One clear focus style for everything you can tab to */
+:focus-visible {
+    outline: 3px solid var(--color-action);
+    outline-offset: 3px;
+}
+
 img,
 video,
 iframe {
@@ -82,121 +204,52 @@ iframe {
     display: block;
 }
 
-/* Centres the page content and stops lines getting too long */
-.container {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 0 1.5em;
-}
-
-/* Small label above headings, e.g. "Selected work" */
-.eyebrow {
-    font-size: 0.8em;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin: 0 0 0.5em;
-}
-
-
-/* ---------- 3. Header and navigation (flexbox) ---------- */
-
-/* Full-width sage band, like the header on my CV */
-.site-header {
-    background-color: var(--sage);
-}
-
-/* Flexbox puts the name on the left and the links on the right */
-.header-inner {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 1em;
-    padding-top: 1.2em;
-    padding-bottom: 1.2em;
-}
-
-/* Name in spaced capitals, matching the CV heading */
-.logo {
-    font-family: "Montserrat", Arial, sans-serif;
-    font-size: 1.3em;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--navy);
-    text-decoration: none;
-}
-
-/* The navigation list sits in a row */
-.site-nav ul {
-    display: flex;
-    align-items: center;
-    gap: 1.5em;
-    list-style: none;
+figure {
     margin: 0;
+}
+
+figcaption {
+    font-size: var(--step--1);
+    color: var(--color-muted);
+    margin-top: var(--space-2);
+}
+
+/* Hidden on screen, still read by screen readers */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
     padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
 }
 
-.site-nav a {
-    color: var(--navy);
-    text-decoration: none;
-    font-weight: 700;
-    padding-bottom: 0.2em;
-    border-bottom: 3px solid transparent;
+/* Small arrow after links that open a new tab */
+.ext {
+    display: inline-block;
+    margin-left: 0.2em;
+    font-size: 0.85em;
 }
 
-/* Hover and current page both get an underline,
-   so visitors can always see where they are */
-.site-nav a:hover,
-.site-nav a[aria-current="page"] {
-    border-bottom-color: var(--navy);
-}
-
-/* "CV" link styled as an outlined pill so it stands apart */
-.site-nav .nav-cv {
-    padding: 0.35em 1em;
-    border: 2px solid var(--navy);
-    border-radius: 2em;
-}
-
-.site-nav .nav-cv:hover {
-    background-color: var(--navy);
-    color: var(--paper);
-}
-
-
-/* ---------- 4. Home page hero, accent words and discipline pills ---------- */
-
-/* One centred column: says less, so each part matters more */
-.hero {
-    text-align: center;
-    padding: 6em 0 4em;
-}
-
-.hero h1 {
-    font-size: 4em;
-    max-width: 12em;
-    margin: 0 auto 0.4em;
-}
-
-.hero .intro {
-    font-size: 1.2em;
-    color: var(--muted);
-    max-width: 32em;
+.container {
+    max-width: var(--content-width);
     margin: 0 auto;
+    padding: 0 var(--space-5);
 }
 
-/* One word per heading set in an italic serif and coloured */
-.accent-word {
-    font-family: "Instrument Serif", Georgia, serif;
-    font-style: italic;
-    font-weight: 400;
-    color: var(--sage-dark);
+/* Small label above headings. Plain text, not a control. */
+.eyebrow {
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    margin: 0 0 var(--space-2);
 }
 
-/* Small coloured dot before the eyebrow label */
 .dot::before {
     content: "";
     display: inline-block;
@@ -204,502 +257,1017 @@ iframe {
     height: 0.6em;
     margin-right: 0.6em;
     border-radius: 50%;
-    background-color: var(--sage-dark);
+    background-color: var(--color-accent-word);
 }
 
-/* Row of pill-shaped labels, each pill's dot uses a project colour.
-   Flexbox centres them and wraps them on small screens. */
-.pills {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 0.6em;
-    list-style: none;
-    padding: 0;
-    margin: 2em 0 0;
+/* One word per heading set in an italic serif and coloured */
+.accent-word {
+    font-family: var(--font-accent);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--color-accent-word);
 }
 
-.pills li {
+
+/* ---------- 4. Skip link, header and navigation ---------- */
+
+.skip-link {
+    position: absolute;
+    left: var(--space-4);
+    top: -10em;
+    z-index: 10;
+    padding: var(--space-3) var(--space-5);
+    background-color: var(--color-action);
+    color: var(--color-on-action);
+    font-weight: 700;
+    border-radius: var(--radius-sm);
+}
+
+.skip-link:focus {
+    top: var(--space-4);
+    color: var(--color-on-action);
+}
+
+/* Full-width sage band, like the header on my CV */
+.site-header {
+    background-color: var(--color-band);
+}
+
+.header-inner {
     display: flex;
+    justify-content: space-between;
     align-items: center;
-    gap: 0.5em;
-    padding: 0.4em 1em;
-    background-color: #ffffff;
-    border: 1px solid var(--line);
-    border-radius: 2em;
-    font-size: 0.95em;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-4);
+    padding-top: var(--space-4);
+    padding-bottom: var(--space-4);
 }
 
-/* The coloured dot inside each pill */
-.pills li::before {
-    content: "";
-    width: 0.6em;
-    height: 0.6em;
-    border-radius: 50%;
-    background-color: var(--ink);
+/* Name in spaced capitals, matching the CV heading. 5.2:1 on sage */
+.logo {
+    font-family: var(--font-heading);
+    font-size: var(--step-1);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-brand);
+    text-decoration: none;
 }
 
-.pills .p-hotel::before   { background-color: var(--hotel); }
-.pills .p-podcast::before { background-color: var(--podcast); }
-.pills .p-video::before   { background-color: var(--video); }
-.pills .p-aran::before    { background-color: var(--aran); }
-.pills .p-maze::before    { background-color: var(--maze); }
-.pills .p-code::before    { background-color: var(--code); }
+.logo:hover {
+    color: var(--color-brand);
+}
 
-/* Button-style link */
-.button {
+.site-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-5);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Navy on sage (5.2:1). Underline on hover and on the current page */
+.site-nav a {
     display: inline-block;
-    margin-top: 2em;
-    padding: 0.8em 1.6em;
-    background-color: var(--navy);
-    color: var(--paper);
+    color: var(--color-brand);
     text-decoration: none;
     font-weight: 700;
-    border-radius: 2em;
+    padding: var(--space-1) 0;
+    border-bottom: 3px solid transparent;
+    transition: border-color var(--dur-fast) var(--ease-out);
 }
 
-/* Second button style: outlined */
-.button-outline {
-    background-color: transparent;
-    color: var(--navy);
-    border: 2px solid var(--navy);
-    margin-left: 0.5em;
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+    border-bottom-color: var(--color-brand);
+}
+
+.site-header :focus-visible {
+    outline-color: var(--color-brand);
+}
+
+.site-nav .nav-cv {
+    padding: var(--space-1) var(--space-4);
+    border: 2px solid var(--color-brand);
+    border-radius: var(--radius-pill);
+}
+
+.site-nav .nav-cv:hover {
+    background-color: var(--color-brand);
+    color: var(--color-paper);
+}
+
+
+/* ---------- 5. Buttons (things that do something) ---------- */
+
+.button {
+    display: inline-block;
+    padding: var(--space-3) var(--space-5);
+    background-color: var(--color-action);
+    color: var(--color-on-action);
+    border: 2px solid var(--color-action);
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
 }
 
 .button:hover {
-    background-color: var(--sage-dark);
-    color: var(--paper);
+    background-color: var(--color-action-strong);
+    border-color: var(--color-action-strong);
+    color: var(--color-on-action);
 }
 
-/* Big italic numbers for quick facts, e.g. "3 episodes" */
+.button:active {
+    transform: translateY(1px);
+}
+
+.button-outline {
+    background-color: transparent;
+    color: var(--color-action);
+}
+
+.button-outline:hover {
+    background-color: var(--color-action);
+    border-color: var(--color-action);
+}
+
+.link-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    list-style: none;
+    padding: 0;
+    margin: var(--space-5) 0 0;
+}
+
+
+/* ---------- 6. Labels (things that only describe) ----------
+   Deliberately flat: no border, no fill, no hover, no pointer,
+   so nothing here looks like it can be pressed. */
+
+.discipline-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    list-style: none;
+    padding: 0;
+    margin: var(--space-6) 0 0;
+    color: var(--color-muted);
+}
+
+.discipline-list li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.discipline-list li::before {
+    content: "";
+    width: 0.55em;
+    height: 0.55em;
+    border-radius: 50%;
+    background-color: var(--room, var(--color-ink));
+}
+
+.status {
+    display: block;
+    font-size: var(--step--1);
+    font-weight: 700;
+    color: var(--color-muted);
+    margin: 0 0 var(--space-2);
+}
+
+.status::before {
+    content: "";
+    display: inline-block;
+    width: 0.5em;
+    height: 0.5em;
+    margin-right: 0.5em;
+    border-radius: 50%;
+    background-color: var(--room, var(--color-muted));
+}
+
+.tag {
+    display: block;
+    font-size: var(--step--1);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--room, var(--color-muted));
+}
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--space-5);
+}
+
+.skills li:not(:last-child)::after {
+    content: "·";
+    margin: 0 var(--space-3);
+    color: var(--color-muted);
+}
+
+
+/* ---------- 7. Rooms: one colour per project ---------- */
+
+.room-hotel   { --room: var(--room-hotel); }
+.room-podcast { --room: var(--room-podcast); }
+.room-video   { --room: var(--room-video); }
+.room-aran    { --room: var(--room-aran); }
+.room-maze    { --room: var(--room-maze); }
+.room-gone    { --room: var(--room-gone); }
+
+
+/* ---------- 8. Home page ---------- */
+
+.hero {
+    text-align: center;
+    padding: var(--space-9) 0 var(--space-8);
+}
+
+.hero h1 {
+    font-size: var(--step-5);
+    max-width: 12em;
+    margin: 0 auto var(--space-5);
+}
+
+.hero .intro {
+    font-size: var(--step-1);
+    color: var(--color-muted);
+    max-width: 32em;
+    margin: 0 auto;
+}
+
+.hero .button {
+    margin-top: var(--space-6);
+}
+
+.section {
+    padding: var(--space-7) 0;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: var(--space-5);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* The whole card is one link (the title's link stretches over it) */
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-top: var(--border-room) solid var(--room, var(--color-ink));
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
+}
+
+.card:hover,
+.card:focus-within {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lift);
+}
+
+.card:focus-within {
+    outline: 3px solid var(--color-action);
+    outline-offset: 3px;
+}
+
+.card img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: var(--space-4) var(--space-5) var(--space-5);
+}
+
+.card h3 {
+    margin: var(--space-2) 0;
+}
+
+.card h3 a {
+    color: var(--color-brand);
+    text-decoration: none;
+}
+
+.card h3 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.card h3 a:focus-visible {
+    outline: none;
+}
+
+.card p {
+    margin: 0 0 var(--space-4);
+    color: var(--color-muted);
+}
+
+/* "Read more →": shows the card is a link without hovering */
+.card-more {
+    margin-top: auto;
+    color: var(--color-action);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+}
+
+.card:hover .card-more {
+    color: var(--color-action-strong);
+    text-decoration-thickness: 2px;
+}
+
+
+/* ---------- 9. Work page ---------- */
+
+.filter {
+    margin: var(--space-5) 0 0;
+}
+
+.filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    list-style: none;
+    padding: 0;
+    margin: var(--space-2) 0 var(--space-3);
+}
+
+/* Real toggle buttons (aria-pressed), styled as controls */
+.filter-buttons button {
+    font: inherit;
+    font-weight: 700;
+    font-size: var(--step--1);
+    padding: var(--space-2) var(--space-4);
+    min-height: 44px;
+    color: var(--color-action);
+    background-color: var(--color-surface);
+    border: 2px solid var(--color-action);
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+
+.filter-buttons button:hover {
+    background-color: var(--color-action-tint);
+}
+
+/* Pressed: filled, plus a tick, so it isn't shown by colour alone */
+.filter-buttons button[aria-pressed="true"] {
+    background-color: var(--color-action);
+    color: var(--color-on-action);
+}
+
+.filter-buttons button[aria-pressed="true"]::before {
+    content: "✓ ";
+}
+
+.filter-count {
+    font-size: var(--step--1);
+    color: var(--color-muted);
+    margin: 0;
+}
+
+.project {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-6);
+    align-items: center;
+    padding: var(--space-7) 0;
+    border-top: var(--border-room) solid var(--room, var(--color-ink));
+}
+
+.project[hidden] {
+    display: none;
+}
+
+.project h2 {
+    margin-bottom: var(--space-2);
+}
+
+.details {
+    margin: var(--space-4) 0;
+}
+
+.details dt {
+    font-weight: 700;
+    margin-top: var(--space-3);
+}
+
+.details dd {
+    margin: 0;
+    color: var(--color-muted);
+}
+
 .stats {
     display: flex;
-    gap: 2.5em;
-    margin: 1.5em 0;
+    gap: var(--space-6);
+    margin: var(--space-5) 0;
+}
+
+.stats p {
+    margin: 0;
 }
 
 .stat-number {
     display: block;
-    font-family: "Instrument Serif", Georgia, serif;
+    font-family: var(--font-accent);
     font-style: italic;
     font-size: 3.2em;
     line-height: 1;
 }
 
 .stat-label {
-    color: var(--muted);
-    font-size: 0.9em;
+    color: var(--color-muted);
+    font-size: var(--step--1);
 }
 
-
-/* ---------- 5. Project cards (grid) ---------- */
-
-.section {
-    padding: 3em 0;
-}
-
-/* Cards in a 3-column grid; each column at least 260px wide */
-.card-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 1.5em;
-}
-
-/* Each card: white box with a thick coloured top border.
-   The colour changes per project (see .accent-… classes). */
-.card {
-    background-color: #ffffff;
-    border: 1px solid var(--line);
-    border-top: 8px solid var(--ink);
-    border-radius: 6px;
-    overflow: hidden;
-}
-
-.card-body {
-    padding: 1em 1.2em 1.4em;
-}
-
-.card p {
-    margin: 0;
-    color: var(--muted);
-}
-
-/* Small coloured tags like "Sound" or "Game" */
-.tag {
-    display: inline-block;
-    font-size: 0.75em;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    padding: 0.2em 0.7em;
-    border-radius: 1em;
-    color: #ffffff;
-    background-color: var(--ink);
-}
-
-/* Accent colours: one class per project, used on cards and tags */
-.accent-hotel   { border-top-color: var(--hotel); }
-.accent-podcast { border-top-color: var(--podcast); }
-.accent-video   { border-top-color: var(--video); }
-.accent-aran    { border-top-color: var(--aran); }
-.accent-maze    { border-top-color: var(--maze); }
-.accent-code    { border-top-color: var(--code); }
-
-.accent-hotel .tag   { background-color: var(--hotel); }
-.accent-podcast .tag { background-color: var(--podcast); }
-.accent-video .tag   { background-color: var(--video); }
-.accent-aran .tag    { background-color: var(--aran); }
-.accent-maze .tag    { background-color: var(--maze); }
-.accent-code .tag    { background-color: var(--code); }
-
-
-/* ---------- 6. Work page project sections ---------- */
-
-/* Each project: text on one side, media on the other */
-.project {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2.5em;
-    align-items: center;
-    padding: 3em 0;
-    border-top: 8px solid var(--ink);
-}
-
-/* Reuse the accent classes for the project's top border */
-.project.accent-hotel   { border-top-color: var(--hotel); }
-.project.accent-podcast { border-top-color: var(--podcast); }
-.project.accent-video   { border-top-color: var(--video); }
-.project.accent-aran    { border-top-color: var(--aran); }
-.project.accent-maze    { border-top-color: var(--maze); }
-.project.accent-code    { border-top-color: var(--code); }
-
-/* Context / Role / Process / Outcome list */
-.details {
-    margin: 1em 0;
-}
-
-.details dt {
-    font-weight: 600;
-    margin-top: 0.8em;
-}
-
-.details dd {
-    margin: 0;
-    color: var(--muted);
-}
-
-/* "Work in progress" / "Upcoming" badge */
-.status {
-    display: inline-block;
-    font-size: 0.8em;
-    font-weight: 600;
-    padding: 0.2em 0.8em;
-    border: 2px solid var(--ink);
-    border-radius: 1em;
-}
-
-/* Images, video and the YouTube player share the same style */
 .media img,
 .media video,
 .media iframe {
-    width: 100%;
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
 }
 
-/* Keeps the YouTube player at a 16:9 shape */
+/* Images fill their column; width and height in the HTML
+   reserve the space before they load, so nothing shifts */
+.media img {
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+}
+
+/* Tall images (e.g. the hotel sketch) are capped at 32em high:
+   15.2em wide keeps their 864 × 1821 shape */
+.media img.tall {
+    width: min(100%, 15.2em);
+}
+
+.media video {
+    width: 100%;
+    height: auto;
+}
+
 .media iframe {
+    width: 100%;
     aspect-ratio: 16 / 9;
     height: auto;
     border: 0;
 }
 
-figcaption {
-    font-size: 0.9em;
-    color: var(--muted);
-    margin-top: 0.5em;
+.media figcaption {
+    text-align: center;
 }
 
-figure {
-    margin: 0;
+/* Linked screenshot: a visible "Open" label shows it's a link before you hover */
+.preview-link {
+    position: relative;
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    text-decoration: none;
 }
 
-/* Linked screenshot: a border and a slight lift on hover
-   show that it can be clicked */
+/* Tall linked image: the link hugs the image so the label sits on it */
+.preview-link.preview-tall {
+    width: min(100%, 15.2em);
+}
+
 .preview-link img {
-    border: 1px solid var(--line);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: 1px solid var(--color-line);
+    transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
+}
+
+.preview-label {
+    position: absolute;
+    right: var(--space-3);
+    bottom: var(--space-3);
+    padding: var(--space-1) var(--space-3);
+    background-color: var(--color-action);
+    color: var(--color-on-action);
+    font-size: var(--step--1);
+    font-weight: 700;
+    border-radius: var(--radius-pill);
+    transition: transform var(--dur-base) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
 }
 
 .preview-link:hover img {
     transform: translateY(-4px);
-    box-shadow: 0 10px 20px rgba(22, 56, 83, 0.15);
+    box-shadow: var(--shadow-lift);
 }
 
-/* Tall images (e.g. the phone mockup) are limited in height
-   and centred, instead of stretching to full width */
-.media img {
-    width: auto;
-    max-width: 100%;
-    max-height: 32em;
-    margin: 0 auto;
+.preview-link:hover .preview-label {
+    transform: translateY(-4px);
+    background-color: var(--color-action-strong);
 }
 
-/* Homepage cards: every image the same shape, cropped to fit,
-   so tall or wide images keep the cards even */
-.card img {
+
+/* ---------- 10. Case study pages ---------- */
+
+.breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--space-3);
+    font-size: var(--step--1);
+    color: var(--color-muted);
+}
+
+.breadcrumb li:not(:last-child)::after {
+    content: "/";
+    margin: 0 var(--space-2);
+}
+
+.intro-left {
+    font-size: var(--step-1);
+    color: var(--color-muted);
+    max-width: var(--text-width);
+}
+
+.case-hero {
+    margin-bottom: var(--space-6);
+}
+
+.case-hero img {
     width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
+    max-height: none;
 }
 
-/* ---------- 7. About and Contact pages ---------- */
+/* Label + heading on the left, content on the right */
+.case-section {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: var(--space-6);
+    padding: var(--space-7) 0;
+    border-top: 1px solid var(--color-line);
+}
+
+.case-section.first {
+    border-top: var(--border-room) solid var(--room, var(--color-ink));
+}
+
+.case-section > div > :last-child {
+    margin-bottom: 0;
+}
+
+.case-section ul {
+    padding-left: 1.2em;
+    margin: 0 0 var(--space-4);
+}
+
+.case-section li {
+    margin-bottom: var(--space-2);
+}
+
+/* Numbered steps; flat, with no hover: they explain, they don't link */
+.steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: var(--space-5);
+    list-style: none;
+    margin: 0;
+    counter-reset: step;
+}
+
+.case-section .steps {
+    padding-left: 0;
+}
+
+.steps li {
+    counter-increment: step;
+    border-left: 3px solid var(--room, var(--color-ink));
+    padding: 0 0 0 var(--space-4);
+    margin: 0;
+}
+
+.steps li::before {
+    content: counter(step);
+    font-family: var(--font-accent);
+    font-style: italic;
+    font-size: 2.2em;
+    line-height: 1;
+    color: var(--room, var(--color-ink));
+}
+
+.steps h3 {
+    font-size: var(--step-0);
+    margin: var(--space-1) 0;
+}
+
+.steps p {
+    margin: 0;
+    color: var(--color-muted);
+}
+
+
+/* ---------- 11. About page ---------- */
 
 .about {
     display: grid;
     grid-template-columns: 1fr 2fr;
-    gap: 3em;
+    gap: var(--space-7);
     align-items: start;
-    padding: 3em 0;
+    padding: var(--space-7) 0;
 }
 
-/* Portrait as a circle: square shape first, then fully rounded corners */
 .about img {
     width: 100%;
     max-width: 320px;
+    height: auto;
     aspect-ratio: 1 / 1;
     object-fit: cover;
     border-radius: 50%;
     margin: 0 auto;
 }
 
-.skills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5em;
-    list-style: none;
-    padding: 0;
-}
-
-.skills li {
-    padding: 0.3em 0.9em;
-    border: 2px solid var(--ink);
-    border-radius: 1em;
-    font-size: 0.9em;
-}
-
-/* Contact form: labels above inputs */
-.contact-form {
-    max-width: 32em;
-}
-
-.contact-form label {
-    display: block;
-    font-weight: 600;
-    margin-top: 1em;
-}
-
-.contact-form input,
-.contact-form textarea {
-    width: 100%;
-    padding: 0.7em;
-    margin-top: 0.3em;
-    font: inherit;
-    border: 2px solid var(--line);
-    border-radius: 6px;
-    background-color: #ffffff;
-}
-
-/* Coloured outline when a field is selected */
-.contact-form input:focus,
-.contact-form textarea:focus {
-    outline: none;
-    border-color: var(--sage-dark);
-}
-
-.contact-form button {
-    margin-top: 1.5em;
-    padding: 0.8em 1.8em;
-    font: inherit;
-    font-weight: 600;
-    color: var(--paper);
-    background-color: var(--navy);
-    border: 0;
-    border-radius: 2em;
-    cursor: pointer;
-}
-
-.contact-form button:hover {
-    background-color: var(--sage-dark);
-}
-
-
-/* At a glance timeline on the About page, a grid with dates on the left, roles on the right */
 .timeline {
     list-style: none;
     padding: 0;
-    margin: 1em 0 2em;
-    border-left: 3px solid var(--sage);
+    margin: var(--space-4) 0 var(--space-6);
+    border-left: 3px solid var(--color-band);
 }
 
 .timeline li {
     display: grid;
     grid-template-columns: 9em 1fr;
-    gap: 1em;
-    padding: 0.6em 0 0.6em 1.2em;
+    gap: var(--space-4);
+    padding: var(--space-2) 0 var(--space-2) var(--space-5);
 }
 
 .timeline .when {
-    color: var(--muted);
-    font-size: 0.9em;
+    color: var(--color-muted);
+    font-size: var(--step--1);
 }
 
 .timeline strong {
-    color: var(--navy);
+    color: var(--color-brand);
 }
 
-/* Centre captions under centred images and video */
-.media figcaption {
-    text-align: center;
+/* Colour key in "About this site" */
+.swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: var(--space-3) var(--space-5);
+    list-style: none;
+    padding: 0;
+    margin: var(--space-4) 0 var(--space-5);
+}
+
+.swatches li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-size: var(--step--1);
+}
+
+.swatches li::before {
+    content: "";
+    flex: none;
+    width: 1.6em;
+    height: 1.6em;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-line);
+    background-color: var(--swatch);
+}
+
+.sw-brand   { --swatch: var(--color-brand); }
+.sw-band    { --swatch: var(--color-band); }
+.sw-ink     { --swatch: var(--color-ink); }
+.sw-action  { --swatch: var(--color-action); }
+.sw-success { --swatch: var(--color-success); }
+.sw-error   { --swatch: var(--color-error); }
+.sw-warning { --swatch: var(--color-warning); }
+.sw-rooms   { --swatch: var(--room-podcast); }
+
+
+/* ---------- 12. Contact form ---------- */
+
+.contact-form {
+    max-width: 32em;
+}
+
+.field {
+    margin-top: var(--space-5);
+}
+
+.contact-form label {
+    display: block;
+    font-weight: 700;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: var(--space-3);
+    margin-top: var(--space-2);
+    font: inherit;
+    color: var(--color-ink);
+    border: 2px solid var(--color-field-edge);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface);
+    transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.contact-form input:focus-visible,
+.contact-form textarea:focus-visible {
+    border-color: var(--color-action);
+    outline-offset: 1px;
+}
+
+/* Invalid field: red border and tint; the message below says why */
+.contact-form [aria-invalid="true"] {
+    border-color: var(--color-error);
+    background-color: var(--color-error-bg);
+}
+
+.contact-form [aria-invalid="true"]:focus-visible {
+    outline-color: var(--color-error);
+}
+
+/* Field error: icon + text + colour, never colour alone */
+.field-error {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+    margin: var(--space-2) 0 0;
+    color: var(--color-error);
+    font-weight: 700;
+    font-size: var(--step--1);
+}
+
+.field-error:empty {
+    display: none;
+}
+
+.field-error::before {
+    content: "!";
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 1.4em;
+    height: 1.4em;
+    border-radius: 50%;
+    background-color: var(--color-error);
+    color: var(--color-surface);
+    line-height: 1;
+}
+
+/* Summary message above the button (errors or success) */
+.form-status {
+    margin: var(--space-5) 0 0;
+    padding: var(--space-3) var(--space-4);
+    border-left: 4px solid var(--color-line);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    font-weight: 700;
+}
+
+.form-status:empty {
+    display: none;
+}
+
+.form-status p {
+    margin: 0;
+}
+
+.form-status ul {
+    margin: var(--space-2) 0 0;
+    padding-left: 1.2em;
+    font-weight: 400;
+}
+
+.form-status a {
+    color: inherit;
+}
+
+.form-status.is-error {
+    color: var(--color-error);
+    background-color: var(--color-error-bg);
+    border-color: var(--color-error);
+}
+
+.form-status.is-success {
+    color: var(--color-success);
+    background-color: var(--color-success-bg);
+    border-color: var(--color-success);
+}
+
+.contact-form .button {
+    margin-top: var(--space-5);
+    font: inherit;
+    font-weight: 700;
+}
+
+/* Honest notes, e.g. "the video isn't uploaded yet" */
+.note {
+    padding: var(--space-3) var(--space-4);
+    background-color: var(--color-warning-bg);
+    color: var(--color-warning);
+    border-left: 4px solid var(--color-warning);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    max-width: var(--text-width);
 }
 
 
-/* ---------- 8. Footer ---------- */
+/* ---------- 13. Text pages (404, accessibility) ---------- */
+
+.prose {
+    max-width: var(--text-width);
+}
+
+.prose ul {
+    padding-left: 1.2em;
+}
+
+.prose li {
+    margin-bottom: var(--space-2);
+}
+
+
+/* ---------- 14. Footer ---------- */
 
 .site-footer {
-    margin-top: 3em;
-    padding: 2em 0;
-    border-top: 3px solid var(--sage);
+    margin-top: var(--space-7);
+    padding: var(--space-6) 0;
+    border-top: 3px solid var(--color-band);
     display: flex;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 1em;
-    color: var(--muted);
-    font-size: 0.9em;
+    gap: var(--space-4);
+    color: var(--color-muted);
+    font-size: var(--step--1);
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    list-style: none;
+    padding: 0;
+    margin: 0;
 }
 
 
-/* ---------- 9. Small screens (media query) ---------- */
+/* ---------- 15. Motion ---------- */
 
-/* Below 750px wide (phones), two-column layouts stack into a single column so nothing gets squashed. */
-@media (max-width: 750px) {
-    h1 {
-        font-size: 2.2em;
+/* Pages fade in gently */
+main {
+    animation: fade-in var(--dur-base) var(--ease-out);
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Respect people who ask for less motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
     }
 
-    .hero h1 {
-        font-size: 2.6em;
+    .card:hover,
+    .card:focus-within,
+    .preview-link:hover img,
+    .preview-link:hover .preview-label {
+        transform: none;
     }
+}
 
-    .project,
+
+/* ---------- 16. Tablet (768px and below) ---------- */
+
+@media (max-width: 768px) {
+    .case-section,
     .about {
         grid-template-columns: 1fr;
-        gap: 1.5em;
+        gap: var(--space-5);
+    }
+
+    .about img {
+        max-width: 220px;
     }
 
     .hero {
-        padding: 3em 0 2em;
+        padding: var(--space-8) 0 var(--space-7);
+    }
+}
+
+
+/* ---------- 17. Phones (750px and below): single column ---------- */
+
+@media (max-width: 750px) {
+    .container {
+        padding: 0 var(--space-4);
+    }
+
+    .project {
+        grid-template-columns: 1fr;
+        gap: var(--space-5);
+    }
+
+    .hero {
+        padding: var(--space-7) 0 var(--space-6);
     }
 
     .site-nav ul {
-        gap: 1em;
+        gap: var(--space-2) var(--space-4);
     }
 
     .timeline li {
         grid-template-columns: 1fr;
         gap: 0;
     }
+
+    .stats {
+        gap: var(--space-5);
+    }
 }
 
 
-/* ---------- 10. Gone! case study (hackathon project) ---------- */
+/* ---------- 18. Plain link lists (e.g. podcast episodes) ---------- */
 
-/* Gone!'s accent: a darker version of its brand orange,
-   dark enough for white tag text to pass contrast */
-:root {
-    --gone: #c2410c;
-}
-
-.accent-gone           { border-top-color: var(--gone); }
-.accent-gone .tag      { background-color: var(--gone); }
-.project.accent-gone   { border-top-color: var(--gone); }
-.pills .p-gone::before { background-color: var(--gone); }
-
-/* Intro paragraph on the case study, left aligned */
-.intro-left {
-    font-size: 1.2em;
-    color: var(--muted);
-    max-width: 40em;
-}
-
-/* Row of link buttons: flexbox, wraps on small screens */
-.link-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.8em;
+.link-list {
     list-style: none;
     padding: 0;
-    margin: 1.5em 0 0;
+    margin: 0 0 var(--space-4);
 }
 
-.link-row .button {
-    margin: 0;
+.link-list li {
+    margin-bottom: var(--space-2);
 }
 
-/* Large linked screenshot under the intro */
-.gone-hero {
-    margin-bottom: 2em;
-}
 
-.gone-hero img {
-    max-height: none;
-    width: 100%;
-}
+/* ---------- 19. Click-to-play video preview ---------- */
 
-/* How it works: numbered steps in a grid, the number drawn with a CSS counter */
-.steps {
+/* A link that looks like a player: the play label is an action-blue pill */
+.video-facade {
+    position: relative;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 1.2em;
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    counter-reset: step;
+    place-items: center;
+    aspect-ratio: 16 / 9;
+    background-color: var(--color-brand);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    text-decoration: none;
 }
 
-.steps li {
-    counter-increment: step;
-    background-color: #ffffff;
-    border: 1px solid var(--line);
-    border-top: 6px solid var(--gone);
-    border-radius: 6px;
-    padding: 1em 1.2em 1.2em;
+.media .video-facade img {
+    height: 100%;
+    width: auto;
+    max-height: none;
+    border-radius: 0;
 }
 
-.steps li::before {
-    content: counter(step);
-    font-family: "Instrument Serif", Georgia, serif;
-    font-style: italic;
-    font-size: 2.4em;
-    line-height: 1;
-    color: var(--gone);
+.video-play {
+    position: absolute;
+    padding: var(--space-3) var(--space-5);
+    background-color: var(--color-action);
+    color: var(--color-on-action);
+    font-weight: 700;
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-lift);
+    transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
 }
 
-.steps h3 {
-    font-size: 1.1em;
-    margin: 0.3em 0;
-}
-
-.steps p {
-    margin: 0;
-    color: var(--muted);
-}
-
-/* Design decisions list with a little spacing between points */
-.checklist {
-    padding-left: 1.2em;
-    margin: 0;
-}
-
-.checklist li {
-    margin-bottom: 0.8em;
+.video-facade:hover .video-play {
+    background-color: var(--color-action-strong);
+    transform: scale(1.04);
 }

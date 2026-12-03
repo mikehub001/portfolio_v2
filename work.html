@@ -3,16 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Projects by Mikey Dunne: Gone!, Identity Hotel, podcast, video and game work.">
-    <meta name="author" content="Mikey Dunne">
     <title>Work | Mikey Dunne</title>
-    <!-- External stylesheet-->
+    <meta name="description" content="Projects by Mikey Dunne: Gone!, Identity Hotel, podcasts, video and game work, each with its context, role, process and outcome.">
+    <meta name="author" content="Mikey Dunne">
+    <link rel="canonical" href="https://mikehub001.github.io/portfolio_v2/work.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Mikey Dunne">
+    <meta property="og:title" content="Work | Mikey Dunne">
+    <meta property="og:description" content="Projects, room by room: product, research, sound, video and games.">
+    <meta property="og:url" content="https://mikehub001.github.io/portfolio_v2/work.html">
+    <meta property="og:image" content="https://mikehub001.github.io/portfolio_v2/media/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Mikey Dunne, Interactive Digital Media portfolio">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#9cada7">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="preload" href="fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/montserrat-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/work-filter.js" defer></script>
+    <script src="js/video-facade.js" defer></script>
 </head>
 <body>
-    <!-- Site header -->
+    <a class="skip-link" href="#main">Skip to content</a>
+
     <header class="site-header">
-        <!-- .container centres the content and limits its width -->
         <div class="container header-inner">
             <a class="logo" href="index.html">Mikey Dunne</a>
             <nav class="site-nav" aria-label="Main navigation">
@@ -21,8 +39,7 @@
                     <li><a href="work.html" aria-current="page">Work</a></li>
                     <li><a href="about.html">About</a></li>
                     <li><a href="contact.html">Contact</a></li>
-                    <!-- CV opens as a PDF in a new tab -->
-                    <li><a class="nav-cv" href="media/Mikey_Dunne_CV.pdf" target="_blank" rel="noopener">CV</a></li>
+                    <li><a class="nav-cv" href="media/Mikey_Dunne_CV.pdf" target="_blank" rel="noopener">CV<span class="visually-hidden"> (PDF, opens in new tab)</span></a></li>
                 </ul>
             </nav>
         </div>
@@ -30,19 +47,34 @@
 
     <div class="container">
 
-        <main>
-            <section class="section">
+        <main id="main" tabindex="-1">
+            <section class="section" aria-labelledby="work-title">
                 <p class="eyebrow dot">Work</p>
-                <h1>Projects, <span class="accent-word">room by room.</span></h1>
-                <p>Each project shows the context, my role, the process and the outcome.</p>
+                <h1 id="work-title">Projects, <span class="accent-word">room by room.</span></h1>
+                <p>Each project shows the context, my role, the process and the outcome. The larger ones have a full case study.</p>
+
+                <!-- Filter: real toggle buttons. Hidden until JavaScript runs, so without it every project simply shows. -->
+                <div class="filter" hidden>
+                    <h2 class="visually-hidden" id="filter-title">Filter projects</h2>
+                    <ul class="filter-buttons" aria-labelledby="filter-title">
+                        <li><button type="button" data-filter="all" aria-pressed="true">All</button></li>
+                        <li><button type="button" data-filter="product" aria-pressed="false">Product</button></li>
+                        <li><button type="button" data-filter="research" aria-pressed="false">Research</button></li>
+                        <li><button type="button" data-filter="sound" aria-pressed="false">Sound</button></li>
+                        <li><button type="button" data-filter="video" aria-pressed="false">Video</button></li>
+                        <li><button type="button" data-filter="games" aria-pressed="false">Games</button></li>
+                        <li><button type="button" data-filter="code" aria-pressed="false">Code</button></li>
+                    </ul>
+                    <p class="filter-count" aria-live="polite"></p>
+                </div>
             </section>
 
-            <!-- ===== Project 7: Gone! (hackathon, links to its own case-study page) ===== -->
-            <section class="project accent-gone" id="gone">
+            <!-- ===== Room 06: Gone! (newest, with its own case study) ===== -->
+            <section class="project room-gone" id="gone" data-tags="product code" aria-labelledby="gone-title">
                 <div>
                     <p class="eyebrow">Room 06</p>
                     <span class="status">New · Hackathon, November 2026</span>
-                    <h2>Gone!</h2>
+                    <h2 id="gone-title">Gone!</h2>
                     <dl class="details">
                         <dt>Context</dt>
                         <dd>Built in a weekend at TES Startup Weekend 2026: a Telegram bot that sells your unused things on eBay for you.</dd>
@@ -51,23 +83,27 @@
                         <dt>Outcome</dt>
                         <dd>A working prototype that prices items from real sold listings and lists them on eBay once the user approves.</dd>
                     </dl>
-                    <p><a class="button" href="gone.html">Read the case study</a></p>
+                    <p><a class="button" href="gone.html">Read the Gone! case study</a></p>
                 </div>
                 <figure class="media">
                     <a class="preview-link" href="gone.html">
-                        <img src="media/gone-landing.png" alt="The Gone! landing page, with the headline 'Send a photo. It's gone.' and an example Telegram chat">
+                        <picture>
+                            <source type="image/avif" srcset="media/gone-landing-640.avif 640w, media/gone-landing-1200.avif 1200w" sizes="(max-width: 750px) 100vw, 520px">
+                            <source type="image/webp" srcset="media/gone-landing-640.webp 640w, media/gone-landing-1200.webp 1200w" sizes="(max-width: 750px) 100vw, 520px">
+                            <img src="media/gone-landing-1200.jpg" width="1200" height="750" alt="The Gone! landing page, with the headline 'Send a photo. It's gone.' and an example Telegram chat" loading="lazy" decoding="async">
+                        </picture>
+                        <span class="preview-label" aria-hidden="true">Case study →</span>
                     </a>
-                    <figcaption>The Gone! landing page. Click for the full case study.</figcaption>
+                    <figcaption>The Gone! landing page.</figcaption>
                 </figure>
             </section>
 
-            <!-- ===Project 1: Identity Hotel == -->
-            <section class="project accent-hotel" id="identity-hotel">
+            <!-- ===== Room 01: Identity Hotel (with its own case study) ===== -->
+            <section class="project room-hotel" id="identity-hotel" data-tags="research" aria-labelledby="hotel-title">
                 <div>
                     <p class="eyebrow">Room 01</p>
                     <span class="status">Work in progress</span>
-                    <h2>Identity Hotel</h2>
-                    <!-- dl = description list, good for label/value pairs -->
+                    <h2 id="hotel-title">Identity Hotel</h2>
                     <dl class="details">
                         <dt>Context</dt>
                         <dd>MSc research project exploring an alternative to comparison-driven social media.</dd>
@@ -78,18 +114,26 @@
                         <dt>Next</dt>
                         <dd>Prototype build and user testing, 2026-27.</dd>
                     </dl>
+                    <p><a class="button" href="identity-hotel.html">Read the Identity Hotel case study</a></p>
                 </div>
                 <figure class="media">
-                    <img src="media/hotel-concept.png" alt="Sketch of the Identity Hotel layout showing floors and rooms">
+                    <a class="preview-link preview-tall" href="identity-hotel.html">
+                        <picture>
+                            <source type="image/avif" srcset="media/hotel-concept-480.avif 480w, media/hotel-concept-864.avif 864w" sizes="(max-width: 750px) 100vw, 260px">
+                            <source type="image/webp" srcset="media/hotel-concept-480.webp 480w, media/hotel-concept-864.webp 864w" sizes="(max-width: 750px) 100vw, 260px">
+                            <img src="media/hotel-concept-864.jpg" class="tall" width="864" height="1821" alt="Sketch of the Identity Hotel layout showing floors and rooms" loading="lazy" decoding="async">
+                        </picture>
+                        <span class="preview-label" aria-hidden="true">Case study →</span>
+                    </a>
                     <figcaption>Early concept sketch of the hotel's floors and rooms (AI generated).</figcaption>
                 </figure>
             </section>
 
-            <!-- === Project 2: Rewind the Turntables podcast (YouTube embed) === -->
-             <section class="project accent-podcast" id="podcast">
+            <!-- ===== Room 02: Rewind the Turntables (YouTube embed) ===== -->
+            <section class="project room-podcast" id="podcast" data-tags="sound" aria-labelledby="podcast-title">
                 <div>
                     <p class="eyebrow">Room 02</p>
-                    <h2>Rewind the Turntables</h2>
+                    <h2 id="podcast-title">Rewind the Turntables</h2>
                     <dl class="details">
                         <dt>Context</dt>
                         <dd>A three-episode podcast series on DJ culture, made during my undergraduate degree.</dd>
@@ -100,82 +144,40 @@
                         <dt>Outcome</dt>
                         <dd>Three published episodes: the history of DJing, equipment and mixing methods, and music genres.</dd>
                     </dl>
-                    <!-- Quick facts in large italic numbers -->
-                     <div class="stats">
+                    <div class="stats">
                         <p><span class="stat-number">3</span><span class="stat-label">episodes</span></p>
                     </div>
-                    <p>
-                        <a href="https://youtu.be/ar0dlKTBE3A" target="_blank" rel="noopener">Episode 1: History of DJing</a><br>
-                        <a href="https://youtu.be/g9g9SOrHqPs" target="_blank" rel="noopener">Episode 2: Equipment and mixing, with a live guest</a><br>
-                        <a href="https://youtu.be/qg5pRZMHHdQ" target="_blank" rel="noopener">Episode 3: Music genres in DJing</a>
-                    </p>
+                    <ul class="link-list">
+                        <li><a href="https://youtu.be/ar0dlKTBE3A" target="_blank" rel="noopener">Episode 1: History of DJing<span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (YouTube, opens in new tab)</span></a></li>
+                        <li><a href="https://youtu.be/g9g9SOrHqPs" target="_blank" rel="noopener">Episode 2: Equipment and mixing, with a live guest<span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (YouTube, opens in new tab)</span></a></li>
+                        <li><a href="https://youtu.be/qg5pRZMHHdQ" target="_blank" rel="noopener">Episode 3: Music genres in DJing<span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (YouTube, opens in new tab)</span></a></li>
+                    </ul>
                 </div>
                 <figure class="media">
-                    <!-- YouTube player showing Episode 1 -->
-                     <iframe src="https://www.youtube.com/embed/ar0dlKTBE3A" title="Rewind the Turntables, Episode 1: History of DJing" loading="lazy" allowfullscreen></iframe>
-                     <figcaption>Episode 1: History of DJing.</figcaption>
-                    </figure>
-                </section>
-
-           
-            <!-- ===== Project 3: Aran Islands podcast (linked screenshot of the project website) ===== -->
-             <section class="project accent-aran" id="aran-islands">
-                <div>
-                    <p class="eyebrow">Room 04</p>
-                    <h2>The Mikey and Brendan Show: the Aran Islands</h2>
-                    <dl class="details">
-                        <dt>Context</dt>
-                        <dd>Undergraduate podcast episode, December 2021, regarding the cultural history of the Aran Islands, where I used to live on Inis Oirr, and one side of my family is from.</dd>
-                        <dt>My role</dt>
-                        <dd>Relating to personal experiences to examine cultural history through research, recording and editing, alongside co-hosting with Brendan.</dd>
-                        <dt>Process</dt>
-                        <dd>Research in the NUIG archives, recording, editing tools like audacity, posting on WordPress and soundcloud.</dd>
-                        <dt>Outcome</dt>
-                        <dd>A podcast episode with a companion website of archive images.</dd>
-                    </dl>
-                    <p><a href="https://themikeyandbrendanshow.wordpress.com/the-mikey-and-brendan-show/" target="_blank" rel="noopener">Visit the project website</a></p>
-                </div>
-                <figure class="media">
-        <!-- Linked image: clicking the screenshot opens the project website in a new tab -->
-        <a class="preview-link" href="https://themikeyandbrendanshow.wordpress.com/the-mikey-and-brendan-show/" target="_blank" rel="noopener">
-            <img src="media/aran-website.png" alt="Screenshot of The Mikey and Brendan Show website, showing archive images of the Aran Islands">
-        </a>
-        <figcaption>Click to visit the project website, which includes the episode and archive images.</figcaption>
-    </figure>
-</section>
-
-            <!-- ===== Project 4: 3D maze game (files lost, shown through sketches) ===== -->
-            <section class="project accent-maze" id="maze-game">
-                <div>
-                    <p class="eyebrow">Room 05</p>
-                    <h2>3D maze game</h2>
-                    <dl class="details">
-                        <dt>Context</dt>
-                        <dd> 3D maze game, created alongside a friend during my undergraduate degree.</dd>
-                        <dt>My role</dt>
-                        <dd>We shared the development workload, I particuarly chose the idea and design.</dd>
-                        <dt>Process</dt>
-                        <dd>A final programming project, created using Unity and Java, with a focus towards an ambient feel to the game, with music and design.</dd>
-                        <dt>Outcome</dt>
-                        <dd>The original project files were lost; the representation shows how the game looked and played.</dd>
-                    </dl>
-                </div>
-                <figure class="media">
-                    <img src="media/maze-sketch.png" alt="Reconstructed representation of 3D maze game, from a third person view.">
-                    <figcaption>Reconstructed sketch of the maze layout.</figcaption>
+                    <!-- Click-to-play: YouTube only loads when someone presses play (js/video-facade.js).
+                         Without JavaScript it's a plain link to the episode on YouTube. -->
+                    <a class="video-facade" href="https://youtu.be/ar0dlKTBE3A" data-youtube="ar0dlKTBE3A" data-title="Rewind the Turntables, Episode 1: History of DJing">
+                        <picture>
+                            <source type="image/avif" srcset="media/podcast-cover-480.avif 480w" sizes="300px">
+                            <source type="image/webp" srcset="media/podcast-cover-480.webp 480w" sizes="300px">
+                            <img src="media/podcast-cover-900.jpg" width="900" height="900" alt="" loading="lazy" decoding="async">
+                        </picture>
+                        <span class="video-play">▶ Play episode 1<span class="visually-hidden">: History of DJing (loads the YouTube player)</span></span>
+                    </a>
+                    <figcaption>Episode 1: History of DJing.</figcaption>
                 </figure>
             </section>
 
- <!-- ===== Project 5: Art video (self-hosted mp4) ===== -->
-            <section class="project accent-video" id="art-video">
+            <!-- ===== Room 03: Art video (self-hosted mp4) ===== -->
+            <section class="project room-video" id="art-video" data-tags="video" aria-labelledby="video-title">
                 <div>
                     <p class="eyebrow">Room 03</p>
-                    <h2>Art video</h2>
+                    <h2 id="video-title">Art video</h2>
                     <dl class="details">
                         <dt>Context</dt>
-                        <dd>Recent project as part of the E3 Learning Foundry regarding technology.</dd>
+                        <dd>A recent project for the E3 Learning Foundry, on the theme of technology.</dd>
                         <dt>My role</dt>
-                        <dd>Filming, editing, concept</dd>
+                        <dd>Concept, filming and editing.</dd>
                         <dt>Outcome</dt>
                         <dd>A 19-second video piece.</dd>
                     </dl>
@@ -184,26 +186,87 @@
                     </div>
                 </div>
                 <figure class="media">
-                    <video controls preload="metadata" poster="media/art-video-poster.jpg">
+                    <video controls preload="none" width="1200" height="801" poster="media/art-video-poster-1200.jpg">
                         <source src="media/art-video.mp4" type="video/mp4">
-                        Your browser does not support the video tag.
+                        <a href="media/art-video.mp4">Download the art video (MP4)</a>.
                     </video>
                     <figcaption>Art video, 19 seconds.</figcaption>
                 </figure>
             </section>
 
-            <!--  Upcoming work  -->
-            <section class="section">
+            <!-- ===== Room 04: Aran Islands podcast (linked screenshot of the project website) ===== -->
+            <section class="project room-aran" id="aran-islands" data-tags="sound research" aria-labelledby="aran-title">
+                <div>
+                    <p class="eyebrow">Room 04</p>
+                    <h2 id="aran-title">The Mikey and Brendan Show: the Aran Islands</h2>
+                    <dl class="details">
+                        <dt>Context</dt>
+                        <dd>An undergraduate podcast episode from December 2021 on the cultural history of the Aran Islands. I used to live on Inis Oírr, and one side of my family is from there.</dd>
+                        <dt>My role</dt>
+                        <dd>Co-hosting with Brendan, and using my own experience of the islands to explore their history through research, recording and editing.</dd>
+                        <dt>Process</dt>
+                        <dd>Research in the NUIG archives (now the University of Galway), recording and editing in Audacity, then publishing on WordPress and SoundCloud.</dd>
+                        <dt>Outcome</dt>
+                        <dd>A podcast episode with a companion website of archive images.</dd>
+                    </dl>
+                    <p><a href="https://themikeyandbrendanshow.wordpress.com/the-mikey-and-brendan-show/" target="_blank" rel="noopener">Visit the project website<span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in new tab)</span></a></p>
+                </div>
+                <figure class="media">
+                    <a class="preview-link" href="https://themikeyandbrendanshow.wordpress.com/the-mikey-and-brendan-show/" target="_blank" rel="noopener">
+                        <picture>
+                            <source type="image/avif" srcset="media/aran-website-640.avif 640w, media/aran-website-1200.avif 1200w" sizes="(max-width: 750px) 100vw, 520px">
+                            <source type="image/webp" srcset="media/aran-website-640.webp 640w, media/aran-website-1200.webp 1200w" sizes="(max-width: 750px) 100vw, 520px">
+                            <img src="media/aran-website-1200.jpg" width="1200" height="827" alt="Screenshot of The Mikey and Brendan Show website, showing archive images of the Aran Islands" loading="lazy" decoding="async">
+                        </picture>
+                        <span class="preview-label" aria-hidden="true">Open site ↗</span>
+                        <span class="visually-hidden">(opens in new tab)</span>
+                    </a>
+                    <figcaption>The project website, with the episode and archive images.</figcaption>
+                </figure>
+            </section>
+
+            <!-- ===== Room 05: 3D maze game (files lost, shown through a reconstruction) ===== -->
+            <section class="project room-maze" id="maze-game" data-tags="games code" aria-labelledby="maze-title">
+                <div>
+                    <p class="eyebrow">Room 05</p>
+                    <h2 id="maze-title">3D maze game</h2>
+                    <dl class="details">
+                        <dt>Context</dt>
+                        <dd>A 3D maze game, made with a friend during my undergraduate degree.</dd>
+                        <dt>My role</dt>
+                        <dd>We shared the development; I came up with the idea and led the design.</dd>
+                        <dt>Process</dt>
+                        <dd>A final programming project made with Unity and Java, with a focus on an ambient feel through music and design.</dd>
+                        <dt>Outcome</dt>
+                        <dd>The original project files were lost; the reconstruction shows how the game looked and played.</dd>
+                    </dl>
+                </div>
+                <figure class="media">
+                    <picture>
+                        <source type="image/avif" srcset="media/maze-sketch-640.avif 640w, media/maze-sketch-1200.avif 1200w" sizes="(max-width: 750px) 100vw, 520px">
+                        <source type="image/webp" srcset="media/maze-sketch-640.webp 640w, media/maze-sketch-1200.webp 1200w" sizes="(max-width: 750px) 100vw, 520px">
+                        <img src="media/maze-sketch-1200.jpg" width="1200" height="800" alt="Reconstruction of the 3D maze game, seen from a third-person view" loading="lazy" decoding="async">
+                    </picture>
+                    <figcaption>Reconstruction of the maze from a third-person view.</figcaption>
+                </figure>
+            </section>
+
+            <!-- Upcoming work -->
+            <section class="section" aria-labelledby="upcoming-title">
                 <span class="status">Upcoming · January 2027</span>
-                <h2>Brand design for a start-up golf clothing label</h2>
-                <p> Designing graphics for a new golf clothing brand in their January launch.</p>
+                <h2 id="upcoming-title">Brand design for a start-up golf clothing label</h2>
+                <p>Designing graphics for a new golf clothing brand's January launch.</p>
             </section>
         </main>
 
-        <!-- Site footer  -->
         <footer class="site-footer">
             <p>&copy; 2026 Mikey Dunne</p>
-            <p><a href="https://github.com/mikehub001">GitHub</a> · <a href="contact.html">Get in touch</a></p>
+            <ul class="footer-links">
+                <li><a href="https://github.com/mikehub001">GitHub</a></li>
+                <li><a href="about.html#about-this-site">About this site</a></li>
+                <li><a href="accessibility.html">Accessibility</a></li>
+                <li><a href="contact.html">Get in touch</a></li>
+            </ul>
         </footer>
 
     </div>

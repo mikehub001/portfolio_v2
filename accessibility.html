@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Accessibility statement | Mikey Dunne</title>
+    <meta name="description" content="How Mikey Dunne's portfolio is built to be accessible, how it was tested, and how to report a problem.">
+    <meta name="author" content="Mikey Dunne">
+    <link rel="canonical" href="https://mikehub001.github.io/portfolio_v2/accessibility.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Mikey Dunne">
+    <meta property="og:title" content="Accessibility statement | Mikey Dunne">
+    <meta property="og:description" content="How this portfolio is built to be accessible and how to report a problem.">
+    <meta property="og:url" content="https://mikehub001.github.io/portfolio_v2/accessibility.html">
+    <meta property="og:image" content="https://mikehub001.github.io/portfolio_v2/media/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Mikey Dunne, Interactive Digital Media portfolio">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#9cada7">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="preload" href="fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/montserrat-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="logo" href="index.html">Mikey Dunne</a>
+            <nav class="site-nav" aria-label="Main navigation">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="work.html">Work</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a class="nav-cv" href="media/Mikey_Dunne_CV.pdf" target="_blank" rel="noopener">CV<span class="visually-hidden"> (PDF, opens in new tab)</span></a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <main id="main" tabindex="-1" class="section prose">
+            <p class="eyebrow dot">Accessibility</p>
+            <h1>Accessibility <span class="accent-word">statement.</span></h1>
+            <p>I want everyone to be able to use this site, whatever device or assistive technology they use. It aims to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA.</p>
+
+            <h2>What I’ve done</h2>
+            <ul>
+                <li>Every page can be used with a keyboard alone, with a visible focus ring and a “Skip to content” link.</li>
+                <li>Pages use landmarks (header, navigation, main, footer) and headings in order.</li>
+                <li>All text meets WCAG AA contrast: at least 4.5:1, or 3:1 for large text.</li>
+                <li>Colour is never the only signal: links are underlined, errors have an icon and text, and pressed filter buttons show a tick.</li>
+                <li>Every meaningful image has alt text.</li>
+                <li>The contact form explains each error in words, marks invalid fields, and reads errors aloud to screen readers.</li>
+                <li>Animations are switched off if your device asks for reduced motion.</li>
+                <li>Text can be zoomed to 200% and the layout reflows down to 320px wide.</li>
+            </ul>
+
+            <h2>How I tested it</h2>
+            <ul>
+                <li>Automated checks with axe and Lighthouse on every page.</li>
+                <li>The W3C HTML and CSS validators.</li>
+                <li>Keyboard-only navigation through every page.</li>
+                <li>Checks at 375px, 768px and desktop widths.</li>
+            </ul>
+
+            <h2>Known limitations</h2>
+            <ul>
+                <li>The YouTube player and external project sites are made by others, so I can’t guarantee their accessibility.</li>
+                <li>My CV is a PDF and hasn’t yet been checked with a screen reader. If you need it in another format, ask and I’ll send it.</li>
+                <li>Captions and transcripts for the podcast and video work aren’t on this site yet.</li>
+            </ul>
+
+            <h2>Report a problem</h2>
+            <p>If something doesn’t work for you, email <a href="mailto:mtdunne01@gmail.com">mtdunne01@gmail.com</a> and I’ll fix it.</p>
+            <p>Last reviewed: December 2026.</p>
+        </main>
+
+        <footer class="site-footer">
+            <p>&copy; 2026 Mikey Dunne</p>
+            <ul class="footer-links">
+                <li><a href="https://github.com/mikehub001">GitHub</a></li>
+                <li><a href="about.html#about-this-site">About this site</a></li>
+                <li><a href="accessibility.html" aria-current="page">Accessibility</a></li>
+                <li><a href="contact.html">Get in touch</a></li>
+            </ul>
+        </footer>
+
+    </div>
+</body>
+</html>

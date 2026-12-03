@@ -3,16 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Contact Mikey Dunne.">
-    <meta name="author" content="Mikey Dunne">
     <title>Contact | Mikey Dunne</title>
-    <!-- External stylesheet used by every page -->
+    <meta name="description" content="Get in touch with Mikey Dunne about design, research and consulting roles.">
+    <meta name="author" content="Mikey Dunne">
+    <link rel="canonical" href="https://mikehub001.github.io/portfolio_v2/contact.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Mikey Dunne">
+    <meta property="og:title" content="Contact | Mikey Dunne">
+    <meta property="og:description" content="Open to design, research and consulting roles.">
+    <meta property="og:url" content="https://mikehub001.github.io/portfolio_v2/contact.html">
+    <meta property="og:image" content="https://mikehub001.github.io/portfolio_v2/media/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Mikey Dunne, Interactive Digital Media portfolio">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#9cada7">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="preload" href="fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/montserrat-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/contact-form.js" defer></script>
 </head>
 <body>
-    <!-- Site header: full-width sage band-->
+    <a class="skip-link" href="#main">Skip to content</a>
+
     <header class="site-header">
-        <!-- .container centres the content and limits its width -->
         <div class="container header-inner">
             <a class="logo" href="index.html">Mikey Dunne</a>
             <nav class="site-nav" aria-label="Main navigation">
@@ -21,8 +38,7 @@
                     <li><a href="work.html">Work</a></li>
                     <li><a href="about.html">About</a></li>
                     <li><a href="contact.html" aria-current="page">Contact</a></li>
-                    <!-- CV opens as a PDF in a new tab -->
-                    <li><a class="nav-cv" href="media/Mikey_Dunne_CV.pdf" target="_blank" rel="noopener">CV</a></li>
+                    <li><a class="nav-cv" href="media/Mikey_Dunne_CV.pdf" target="_blank" rel="noopener">CV<span class="visually-hidden"> (PDF, opens in new tab)</span></a></li>
                 </ul>
             </nav>
         </div>
@@ -30,37 +46,59 @@
 
     <div class="container">
 
-        <main>
-            <section class="section">
-                <p class="eyebrow">Contact</p>
-                <h1>Get in <span class="accent-word">touch.</span></h1>
+        <main id="main" tabindex="-1">
+            <section class="section" aria-labelledby="contact-title">
+                <p class="eyebrow dot">Contact</p>
+                <h1 id="contact-title">Get in <span class="accent-word">touch.</span></h1>
                 <p>Open to design, research and consulting roles. The quickest way to reach me is by email.</p>
-                <!-- Email and LinkedIn -->
-                <p><a href="mailto:mtdunne01@gmail.com">mtdunne01@gmail.com</a> · <a href="https://www.linkedin.com/in/mikey-dunne/">LinkedIn</a></p>
+                <p><a href="mailto:mtdunne01@gmail.com">mtdunne01@gmail.com</a> · <a href="https://www.linkedin.com/in/mikey-dunne/" target="_blank" rel="noopener">LinkedIn<span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in new tab)</span></a></p>
             </section>
 
-            <!-- Contact form. No server is connected, so the form does not send yet (future development). -->
-            <section class="section">
-                <h2>Send a message</h2>
-                <form class="contact-form">
-                    <label for="name">Name</label>
-                    <input type="text" id="name" name="name" required>
+            <!-- Contact form. There's no server, so a valid message opens the visitor's
+                 email app with everything filled in (js/contact-form.js). Without JavaScript,
+                 the mailto action and the required attributes do the same job. -->
+            <section class="section" aria-labelledby="form-title">
+                <h2 id="form-title">Send a message</h2>
+                <p class="note">Sending opens your email app with your message ready to go, so nothing is stored on this site.</p>
 
-                    <label for="email">Email</label>
-                    <input type="email" id="email" name="email" required>
+                <form class="contact-form" action="mailto:mtdunne01@gmail.com" method="post" enctype="text/plain">
+                    <!-- Error summary: role="alert" so screen readers say it straight away -->
+                    <div class="form-status" id="form-errors" role="alert"></div>
 
-                    <label for="message">Message</label>
-                    <textarea id="message" name="message" rows="6" required></textarea>
+                    <div class="field">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-error">
+                        <p class="field-error" id="name-error"></p>
+                    </div>
 
-                    <button type="submit">Send</button>
+                    <div class="field">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-error">
+                        <p class="field-error" id="email-error"></p>
+                    </div>
+
+                    <div class="field">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="6" required minlength="10" aria-describedby="message-error"></textarea>
+                        <p class="field-error" id="message-error"></p>
+                    </div>
+
+                    <button class="button" type="submit">Send message</button>
+
+                    <!-- Success message: role="status" is read out politely -->
+                    <div class="form-status" id="form-success" role="status"></div>
                 </form>
             </section>
         </main>
 
-        <!-- Site footer (every page) -->
         <footer class="site-footer">
             <p>&copy; 2026 Mikey Dunne</p>
-            <p><a href="https://github.com/mikehub001">GitHub</a> · <a href="contact.html">Get in touch</a></p>
+            <ul class="footer-links">
+                <li><a href="https://github.com/mikehub001">GitHub</a></li>
+                <li><a href="about.html#about-this-site">About this site</a></li>
+                <li><a href="accessibility.html">Accessibility</a></li>
+                <li><a href="contact.html">Get in touch</a></li>
+            </ul>
         </footer>
 
     </div>
