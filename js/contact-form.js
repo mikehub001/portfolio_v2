@@ -8,8 +8,8 @@
      fix them, and all together when you press Send.
    - The summary of errors is in a role="alert" region, so screen
      readers say it aloud; the success message uses role="status".
-   - Without JavaScript the form still works: the browser checks the
-     required fields and the mailto action opens the email app. */
+   - Without JavaScript the form can't send, so it stays hidden
+     (the HTML shows the email address instead) and only appears here. */
 
 (function () {
     "use strict";
@@ -25,6 +25,7 @@
 
     // Our own messages replace the browser's pop-ups
     form.noValidate = true;
+    form.hidden = false;
 
     var fields = {
         name: {

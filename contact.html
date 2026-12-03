@@ -55,13 +55,14 @@
             </section>
 
             <!-- Contact form. There's no server, so a valid message opens the visitor's
-                 email app with everything filled in (js/contact-form.js). Without JavaScript,
-                 the mailto action and the required attributes do the same job. -->
+                 email app with everything filled in (js/contact-form.js). Without JavaScript
+                 the form can't send, so it stays hidden and the email address is shown instead. -->
             <section class="section" aria-labelledby="form-title">
                 <h2 id="form-title">Send a message</h2>
                 <p class="note">Sending opens your email app with your message ready to go, so nothing is stored on this site.</p>
+                <noscript><p>The form needs JavaScript. Email me at <a href="mailto:mtdunne01@gmail.com">mtdunne01@gmail.com</a> instead.</p></noscript>
 
-                <form class="contact-form" action="mailto:mtdunne01@gmail.com" method="post" enctype="text/plain">
+                <form class="contact-form" hidden>
                     <!-- Error summary: role="alert" so screen readers say it straight away -->
                     <div class="form-status" id="form-errors" role="alert"></div>
 
