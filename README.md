@@ -18,7 +18,8 @@ Main navigation: Work, UX Design, Research, About, CV. Home is the logo; Contact
 - `identity-hotel.html` – Identity Hotel case study (MSc research project)
 - `yikes.html` – Yikes! case study (bike assistant for Dublin)
 - `twelve-pubs.html` – 12 Pubs Galway case study (interactive-narrative party game)
-- `about.html` – Background, skills, and "About this site" (the design rationale)
+- `about.html` – Background and skills
+- `about-this-site.html` – How the site is designed (the full design rationale; the footer has a short version)
 - `contact.html` – Contact details and message form
 - `accessibility.html` – Accessibility statement
 - `404.html` – Custom "page not found" page (served by GitHub Pages)

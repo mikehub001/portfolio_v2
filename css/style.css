@@ -1727,3 +1727,14 @@ body:not(.art-page) .site-header::before {
         mask-size: 300px 10px;
     }
 }
+
+
+/* ---------- 25. Footer note: how the site is designed, in brief ---------- */
+
+.site-footer .footer-note {
+    order: 3;
+    flex-basis: 100%;
+    max-width: 62ch;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+}
