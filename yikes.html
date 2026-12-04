@@ -9,7 +9,7 @@
     <link rel="canonical" href="https://mikehub001.github.io/portfolio_v2/yikes.html">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Mikey Dunne">
-    <meta property="og:title" content="Yikes! Your bike, sorted.">
+    <meta property="og:title" content="Yikes!: a bike assistant for Dublin">
     <meta property="og:description" content="A bike assistant for Dublin: photo checks, a stolen-bike watch and scenic routes.">
     <meta property="og:url" content="https://mikehub001.github.io/portfolio_v2/yikes.html">
     <meta property="og:image" content="https://mikehub001.github.io/portfolio_v2/media/og-image.png">
@@ -56,7 +56,8 @@
                     </ol>
                 </nav>
                 <span class="status">Live web app · Dublin · November 2026</span>
-                <h1 id="case-title">Yikes! Your bike, <span class="accent-word">sorted.</span></h1>
+                <h1 id="case-title">Yikes!</h1>
+                <p class="subtitle">A bike assistant for Dublin</p>
                 <p class="intro-left">A bike assistant for Dublin. It gives a second opinion on a bike before you buy it, keeps a private record of your own bike, watches for it if it’s stolen, and helps you find good routes to ride.</p>
 
                 <ul class="link-row" aria-label="Yikes! links">
@@ -74,7 +75,7 @@
             <section class="case-section first" aria-labelledby="problem-title">
                 <div>
                     <p class="eyebrow">1 · The problem</p>
-                    <h2 id="problem-title">Is this bike a bargain, or someone else’s?</h2>
+                    <h2 id="problem-title">Buying and keeping a bike in Dublin</h2>
                 </div>
                 <div>
                     <p>Buying a second-hand bike in Dublin, it’s hard to tell a fair deal from a stolen one. And when your own bike is stolen, there’s no simple way to keep an eye out for it in listings and on the street.</p>
@@ -103,7 +104,7 @@
                     <h2 id="role-title">Design and build</h2>
                 </div>
                 <div>
-                    <p>I designed and built Yikes! myself, from the first screens to the database rules and the launch checks, using AI-assisted coding tools.</p>
+                    <p>I designed and built Yikes! myself, from the first screens to the database rules. Built with Claude Code.</p>
                 </div>
             </section>
 
@@ -111,7 +112,7 @@
             <section class="case-section" aria-labelledby="process-title">
                 <div>
                     <p class="eyebrow">4 · Process</p>
-                    <h2 id="process-title">Five days, start to launch</h2>
+                    <h2 id="process-title">Timeline</h2>
                 </div>
                 <div>
                     <ol class="steps">
@@ -129,7 +130,7 @@
             <section class="case-section" aria-labelledby="features-title">
                 <div>
                     <p class="eyebrow">5 · What it does</p>
-                    <h2 id="features-title">Check, protect, ride</h2>
+                    <h2 id="features-title">Main features</h2>
                 </div>
                 <div>
                     <ul>
@@ -152,13 +153,13 @@
             <section class="case-section" aria-labelledby="decisions-title">
                 <div>
                     <p class="eyebrow">6 · Design decisions</p>
-                    <h2 id="decisions-title">Private by default</h2>
+                    <h2 id="decisions-title">Privacy and other decisions</h2>
                 </div>
                 <div>
                     <ul>
                         <li><b>Hexagons, not addresses.</b> A tapped location is rounded to its hexagon in the browser, and only the hexagon’s id is sent or stored, so no one’s home or route can be traced.</li>
                         <li><b>Your bikes are yours.</b> Row-level security in the database means each person can only read their own bikes and photos; photos sit in private storage.</li>
-                        <li><b>AI is optional.</b> One switch turns AI off, and the whole app still works with rules and written answers. That keeps it free to run and predictable.</li>
+                        <li><b>AI is optional.</b> One setting turns it off, and the app still works with rules and written answers.</li>
                         <li><b>Rules, not guesses, for the important parts.</b> Lock advice and theft warning signs come from written rules in code, so they can be checked and tested.</li>
                         <li><b>No scraping.</b> Yikes! never scrapes DoneDeal or Facebook Marketplace. It only reads what the person sends it.</li>
                         <li><b>Mobile first.</b> Designed for a phone in one hand, checked at 375–390 px.</li>
@@ -181,9 +182,9 @@
                         <dt>Hosting</dt>
                         <dd>Netlify.</dd>
                         <dt>Optional services</dt>
-                        <dd>Claude (Anthropic API) for photo checks and chat, behind a setting; a companion Telegram bot for quick checks.</dd>
+                        <dd>The Anthropic API for photo checks and chat, behind a setting; a companion Telegram bot for quick checks.</dd>
                         <dt>Testing</dt>
-                        <dd>Vitest unit tests for the bike rules, the stolen-bike check, basic mode and routing.</dd>
+                        <dd>Vitest unit tests for the main rules.</dd>
                     </dl>
                 </div>
             </section>
@@ -192,14 +193,10 @@
             <section class="case-section" aria-labelledby="outcome-title">
                 <div>
                     <p class="eyebrow">8 · Outcome</p>
-                    <h2 id="outcome-title">Live and working</h2>
+                    <h2 id="outcome-title">Where it is now</h2>
                 </div>
                 <div>
-                    <div class="stats">
-                        <p><span class="stat-number">40</span><span class="stat-label">unit tests passing</span></p>
-                        <p><span class="stat-number">5</span><span class="stat-label">days to launch</span></p>
-                    </div>
-                    <p>Yikes! is live as a web app that works on phones and desktops, with or without AI switched on. <a href="https://yikes-web.netlify.app" target="_blank" rel="noopener">Open Yikes!<span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in new tab)</span></a></p>
+                    <p>Yikes! is live as a web app for phones and desktops. <a href="https://yikes-web.netlify.app" target="_blank" rel="noopener">Open Yikes!<span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in new tab)</span></a></p>
                 </div>
             </section>
 

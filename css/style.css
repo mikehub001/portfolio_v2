@@ -1411,3 +1411,18 @@ main {
         display: none;
     }
 }
+
+
+/* ---------- 23. Subtitles under titles ---------- */
+
+.subtitle,
+.card-sub {
+    margin: calc(var(--space-2) * -1) 0 var(--space-4);
+    color: var(--color-muted);
+    font-weight: 700;
+}
+
+.card-sub {
+    margin: 0 0 var(--space-2);
+    font-size: var(--step--1);
+}
