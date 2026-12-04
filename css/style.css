@@ -1607,3 +1607,73 @@ main {
     margin: 0 0 var(--space-2);
     font-size: var(--step--1);
 }
+
+
+/* ---------- 24. Pixel border under the header ----------
+   Chunky blocks in the earthy colours of the original pixel dissolve
+   (navy, deep sage, stone, ochre, terracotta), with an uneven top edge
+   like pixels settling. It sits inside the header band, so it never
+   pushes content down. On a project page, a few blocks take that room's
+   colour, toned down to match. The Art page keeps its bright stripes. */
+
+.site-header {
+    position: relative;
+}
+
+/* Keep the nav clear of the blocks: only a few pixels taller than before */
+body:not(.art-page) .header-inner {
+    padding-bottom: calc(14px + var(--space-2));
+}
+
+@media (max-width: 750px) {
+    body:not(.art-page) .header-inner {
+        padding-bottom: calc(10px + var(--space-2));
+    }
+}
+
+body:not(.art-page) .site-header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 14px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='14' shape-rendering='crispEdges'%3E%3Crect x='0' y='0' width='7' height='7' fill='%23b5523b'/%3E%3Crect x='0' y='7' width='7' height='7' fill='%234f6f68'/%3E%3Crect x='7' y='0' width='7' height='7' fill='%235f6368'/%3E%3Crect x='7' y='7' width='7' height='7' fill='%23163853'/%3E%3Crect x='14' y='0' width='7' height='7' fill='%23875d0f'/%3E%3Crect x='14' y='7' width='7' height='7' fill='%23875d0f'/%3E%3Crect x='21' y='0' width='7' height='7' fill='%235f6368'/%3E%3Crect x='21' y='7' width='7' height='7' fill='%235f6368'/%3E%3Crect x='28' y='7' width='7' height='7' fill='%234f6f68'/%3E%3Crect x='35' y='7' width='7' height='7' fill='%235f6368'/%3E%3Crect x='42' y='7' width='7' height='7' fill='%234f6f68'/%3E%3Crect x='49' y='7' width='7' height='7' fill='%23163853'/%3E%3Crect x='56' y='7' width='7' height='7' fill='%23875d0f'/%3E%3Crect x='63' y='0' width='7' height='7' fill='%23163853'/%3E%3Crect x='63' y='7' width='7' height='7' fill='%23b5523b'/%3E%3Crect x='70' y='0' width='7' height='7' fill='%235f6368'/%3E%3Crect x='70' y='7' width='7' height='7' fill='%235f6368'/%3E%3Crect x='77' y='7' width='7' height='7' fill='%23b5523b'/%3E%3Crect x='84' y='7' width='7' height='7' fill='%23163853'/%3E%3Crect x='91' y='7' width='7' height='7' fill='%23163853'/%3E%3Crect x='98' y='0' width='7' height='7' fill='%234f6f68'/%3E%3Crect x='98' y='7' width='7' height='7' fill='%23163853'/%3E%3Crect x='105' y='0' width='7' height='7' fill='%23b5523b'/%3E%3Crect x='105' y='7' width='7' height='7' fill='%235f6368'/%3E%3Crect x='112' y='7' width='7' height='7' fill='%23875d0f'/%3E%3Crect x='119' y='0' width='7' height='7' fill='%234f6f68'/%3E%3Crect x='119' y='7' width='7' height='7' fill='%235f6368'/%3E%3Crect x='126' y='0' width='7' height='7' fill='%23163853'/%3E%3Crect x='126' y='7' width='7' height='7' fill='%234f6f68'/%3E%3Crect x='133' y='7' width='7' height='7' fill='%234f6f68'/%3E%3Crect x='140' y='7' width='7' height='7' fill='%23163853'/%3E%3Crect x='147' y='7' width='7' height='7' fill='%23b5523b'/%3E%3Crect x='154' y='7' width='7' height='7' fill='%234f6f68'/%3E%3Crect x='161' y='7' width='7' height='7' fill='%234f6f68'/%3E%3Crect x='168' y='7' width='7' height='7' fill='%23163853'/%3E%3Crect x='175' y='7' width='7' height='7' fill='%23163853'/%3E%3Crect x='182' y='7' width='7' height='7' fill='%234f6f68'/%3E%3Crect x='189' y='7' width='7' height='7' fill='%23163853'/%3E%3Crect x='196' y='7' width='7' height='7' fill='%235f6368'/%3E%3Crect x='203' y='7' width='7' height='7' fill='%23163853'/%3E%3Crect x='210' y='7' width='7' height='7' fill='%235f6368'/%3E%3Crect x='217' y='7' width='7' height='7' fill='%23163853'/%3E%3Crect x='224' y='7' width='7' height='7' fill='%234f6f68'/%3E%3Crect x='231' y='7' width='7' height='7' fill='%23163853'/%3E%3Crect x='238' y='7' width='7' height='7' fill='%23163853'/%3E%3Crect x='245' y='7' width='7' height='7' fill='%23875d0f'/%3E%3Crect x='252' y='0' width='7' height='7' fill='%23875d0f'/%3E%3Crect x='252' y='7' width='7' height='7' fill='%234f6f68'/%3E%3Crect x='259' y='0' width='7' height='7' fill='%234f6f68'/%3E%3Crect x='259' y='7' width='7' height='7' fill='%234f6f68'/%3E%3Crect x='266' y='7' width='7' height='7' fill='%234f6f68'/%3E%3Crect x='273' y='7' width='7' height='7' fill='%234f6f68'/%3E%3Crect x='280' y='7' width='7' height='7' fill='%235f6368'/%3E%3Crect x='287' y='0' width='7' height='7' fill='%23b5523b'/%3E%3Crect x='287' y='7' width='7' height='7' fill='%23b5523b'/%3E%3Crect x='294' y='7' width='7' height='7' fill='%23b5523b'/%3E%3Crect x='301' y='7' width='7' height='7' fill='%23875d0f'/%3E%3Crect x='308' y='0' width='7' height='7' fill='%234f6f68'/%3E%3Crect x='308' y='7' width='7' height='7' fill='%234f6f68'/%3E%3Crect x='315' y='0' width='7' height='7' fill='%234f6f68'/%3E%3Crect x='315' y='7' width='7' height='7' fill='%235f6368'/%3E%3Crect x='322' y='0' width='7' height='7' fill='%235f6368'/%3E%3Crect x='322' y='7' width='7' height='7' fill='%23163853'/%3E%3Crect x='329' y='0' width='7' height='7' fill='%234f6f68'/%3E%3Crect x='329' y='7' width='7' height='7' fill='%23b5523b'/%3E%3Crect x='336' y='0' width='7' height='7' fill='%23163853'/%3E%3Crect x='336' y='7' width='7' height='7' fill='%23b5523b'/%3E%3Crect x='343' y='0' width='7' height='7' fill='%23163853'/%3E%3Crect x='343' y='7' width='7' height='7' fill='%234f6f68'/%3E%3Crect x='350' y='7' width='7' height='7' fill='%235f6368'/%3E%3Crect x='357' y='7' width='7' height='7' fill='%234f6f68'/%3E%3Crect x='364' y='7' width='7' height='7' fill='%234f6f68'/%3E%3Crect x='371' y='7' width='7' height='7' fill='%235f6368'/%3E%3Crect x='378' y='7' width='7' height='7' fill='%234f6f68'/%3E%3Crect x='385' y='0' width='7' height='7' fill='%234f6f68'/%3E%3Crect x='385' y='7' width='7' height='7' fill='%235f6368'/%3E%3Crect x='392' y='0' width='7' height='7' fill='%23875d0f'/%3E%3Crect x='392' y='7' width='7' height='7' fill='%235f6368'/%3E%3Crect x='399' y='7' width='7' height='7' fill='%23163853'/%3E%3Crect x='406' y='0' width='7' height='7' fill='%234f6f68'/%3E%3Crect x='406' y='7' width='7' height='7' fill='%23b5523b'/%3E%3Crect x='413' y='0' width='7' height='7' fill='%235f6368'/%3E%3Crect x='413' y='7' width='7' height='7' fill='%23b5523b'/%3E%3C/svg%3E") 0 0 / 420px 14px repeat-x;
+    pointer-events: none;
+}
+
+/* The room's own blocks: its colour, mixed towards stone so it stays calm */
+body:not(.art-page) .site-header::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 14px;
+    background-color: color-mix(in srgb, var(--border-room, transparent) 85%, #5f6368);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='14' shape-rendering='crispEdges'%3E%3Crect x='7' y='7' width='7' height='7'/%3E%3Crect x='378' y='7' width='7' height='7'/%3E%3Crect x='413' y='7' width='7' height='7'/%3E%3Crect x='329' y='0' width='7' height='7'/%3E%3Crect x='168' y='7' width='7' height='7'/%3E%3Crect x='98' y='0' width='7' height='7'/%3E%3Crect x='252' y='0' width='7' height='7'/%3E%3C/svg%3E") 0 0 / 420px 14px repeat-x;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='14' shape-rendering='crispEdges'%3E%3Crect x='7' y='7' width='7' height='7'/%3E%3Crect x='378' y='7' width='7' height='7'/%3E%3Crect x='413' y='7' width='7' height='7'/%3E%3Crect x='329' y='0' width='7' height='7'/%3E%3Crect x='168' y='7' width='7' height='7'/%3E%3Crect x='98' y='0' width='7' height='7'/%3E%3Crect x='252' y='0' width='7' height='7'/%3E%3C/svg%3E") 0 0 / 420px 14px repeat-x;
+    pointer-events: none;
+    visibility: hidden;
+}
+
+:root:has(main[class*="room-"]) .site-header::before {
+    visibility: visible;
+}
+
+:root:has(main.room-hotel)  { --border-room: var(--room-hotel); }
+:root:has(main.room-gone)   { --border-room: var(--room-gone); }
+:root:has(main.room-yikes)  { --border-room: var(--room-yikes); }
+:root:has(main.room-pubs)   { --border-room: var(--room-pubs); }
+
+/* Smaller blocks on phones */
+@media (max-width: 750px) {
+    body:not(.art-page) .site-header::after,
+    body:not(.art-page) .site-header::before {
+        height: 10px;
+        background-size: 300px 10px;
+        -webkit-mask-size: 300px 10px;
+        mask-size: 300px 10px;
+    }
+}
