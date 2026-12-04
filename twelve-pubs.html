@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>12 Pubs Galway case study | Mikey Dunne</title>
+    <meta name="description" content="12 Pubs Galway: an interactive-narrative party game for a night out, with branching choices, a live multiplayer lobby and animal characters. Case study by Mikey Dunne.">
+    <meta name="author" content="Mikey Dunne">
+    <link rel="canonical" href="https://mikehub001.github.io/portfolio_v2/twelve-pubs.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Mikey Dunne">
+    <meta property="og:title" content="12 Pubs Galway | Mikey Dunne">
+    <meta property="og:description" content="An interactive-narrative party game for a night out, played on everyone's phones.">
+    <meta property="og:url" content="https://mikehub001.github.io/portfolio_v2/twelve-pubs.html">
+    <meta property="og:image" content="https://mikehub001.github.io/portfolio_v2/media/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Mikey Dunne, Interactive Digital Media portfolio">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#9cada7">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="preload" href="fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/montserrat-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="logo" href="index.html">Mikey Dunne</a>
+            <nav class="site-nav" aria-label="Main navigation">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="work.html" aria-current="page">Work</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a class="nav-cv" href="media/Mikey_Dunne_CV.pdf" target="_blank" rel="noopener">CV<span class="visually-hidden"> (PDF, opens in new tab)</span></a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <main id="main" tabindex="-1" class="room-pubs">
+            <!-- ===== Intro ===== -->
+            <section class="section" aria-labelledby="case-title">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <ol>
+                        <li><a href="work.html">Work</a></li>
+                        <li><span aria-current="page">12 Pubs Galway</span></li>
+                    </ol>
+                </nav>
+                <span class="status">Interactive narrative · Party game · December 2026</span>
+                <h1 id="case-title">12 Pubs Galway: a night out you <span class="accent-word">play.</span></h1>
+                <p class="intro-left">An interactive-narrative party game for a night out with friends. Teams travel a route of twelve stops on their phones; at each one the story sets a scene, hands out rules and asks the team to make a call that changes how the night goes.</p>
+
+                <ul class="link-row" aria-label="12 Pubs Galway links">
+                    <li><a class="button" href="https://twelve-pubs-galway.netlify.app" target="_blank" rel="noopener">Play 12 Pubs Galway<span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in new tab)</span></a></li>
+                </ul>
+            </section>
+
+            <!-- PLACEHOLDER: replace with a phone screenshot of a pub chapter (choices on screen)
+                 and a short screen recording (media/twelve-pubs-demo.mp4) -->
+            <figure class="media case-hero">
+                <div class="placeholder phone">Screenshot to add: a pub chapter with its two choices, phone (390 × 844)</div>
+                <figcaption>One chapter: the scene, the rules, and the team’s choice.</figcaption>
+            </figure>
+
+            <!-- ===== 1. Problem ===== -->
+            <section class="case-section first" aria-labelledby="problem-title">
+                <div>
+                    <p class="eyebrow">1 · The problem</p>
+                    <h2 id="problem-title">A classic night out, with a story</h2>
+                </div>
+                <div>
+                    <p>The 12 Pubs of Christmas is a Christmas tradition in Ireland: a group visits twelve pubs, each with its own rule. Usually the rules live on a crumpled list and the night has no shape. I wanted to give it a story the group shapes together, where every stop has a scene, a choice and a consequence.</p>
+                    <p>The hard part is the setting: loud rooms, bad signal, phones passed around, and people who are paying attention to each other, not the screen.</p>
+                </div>
+            </section>
+
+            <!-- ===== 2. My role ===== -->
+            <section class="case-section" aria-labelledby="role-title">
+                <div>
+                    <p class="eyebrow">2 · My role</p>
+                    <h2 id="role-title">Writer, designer and developer</h2>
+                </div>
+                <div>
+                    <p>I designed the game, wrote the story and rules, and built the app, using AI-assisted coding tools. I then worked through eight rounds of feedback on the voice, the rules and the lobby.</p>
+                </div>
+            </section>
+
+            <!-- ===== 3. Story structure ===== -->
+            <section class="case-section" aria-labelledby="story-title">
+                <div>
+                    <p class="eyebrow">3 · Story structure</p>
+                    <h2 id="story-title">Branch and bottleneck</h2>
+                </div>
+                <div>
+                    <p>Each pub is a chapter. The team picks one of two options, the choice changes something now and sets flags for later, and then the story comes back together at the next pub. That branch-and-bottleneck shape keeps twelve chapters writable while every choice still counts: later scenes call back to earlier picks, and the flags decide which of three endings the team reaches.</p>
+                    <ul>
+                        <li><b>12 chapters</b>, one per stop, each with a one- or two-line scene.</li>
+                        <li><b>2 choices per chapter</b>, with a 60-second timer that picks the worse option if the team can’t decide.</li>
+                        <li><b>2 rules per chapter</b>: one for the whole group and one for a single player, rotated fairly.</li>
+                        <li><b>6 roles</b>, each with a power that makes something happen during the night.</li>
+                        <li><b>3 endings</b>, chosen by the flags the team’s choices set.</li>
+                    </ul>
+                    <p>The story is one JSON file with a checker that explains any mistake in plain words. I laid the format out to match Arcweave’s boards, elements, connections and components, so the story can be written in Arcweave and imported.</p>
+                    <!-- PLACEHOLDER: add a diagram or Arcweave board screenshot of the branch-and-bottleneck flow -->
+                    <div class="placeholder">Diagram or Arcweave screenshot to add: the branch-and-bottleneck flow</div>
+                </div>
+            </section>
+
+            <!-- ===== 4. Process ===== -->
+            <section class="case-section" aria-labelledby="process-title">
+                <div>
+                    <p class="eyebrow">4 · Process</p>
+                    <h2 id="process-title">Built for loud rooms and bad signal</h2>
+                </div>
+                <div>
+                    <ul>
+                        <li><b>Live multiplayer lobby.</b> The host opens a lobby and the other teams join with a six-letter code, pick a cartoon animal, and mark themselves ready. Start only unlocks when everyone is. A team whose phone dies can rejoin.</li>
+                        <li><b>Characters that react.</b> Each team picks a cartoon animal that gets visibly drunker at every pub, across twelve stages, so the side rail shows how the night is going at a glance.</li>
+                        <li><b>Hard to tap by mistake.</b> Big buttons, a dark theme, and hold-to-confirm for anything that moves the story on.</li>
+                        <li><b>Works offline.</b> The game saves after every tap and runs without signal; a single-phone mode skips the lobby entirely.</li>
+                        <li><b>Private locations.</b> Sharing your team’s location on the map is opt-in, only the latest point is kept, and everything is deleted 18 hours after the lobby opens.</li>
+                        <li><b>A removable theme.</b> The Christmas look sits in its own layer that can be switched off or deleted without breaking the build.</li>
+                    </ul>
+                    <div class="figure-row">
+                        <!-- PLACEHOLDER: phone screenshots (390 × 844) -->
+                        <figure><div class="placeholder phone">Screenshot to add: lobby with animals, phone</div><figcaption>The lobby.</figcaption></figure>
+                        <figure><div class="placeholder phone">Screenshot to add: side rail with team animals, phone</div><figcaption>Every team’s animal.</figcaption></figure>
+                        <figure><div class="placeholder phone">Screenshot to add: “Where’s everyone” map, phone</div><figcaption>The map.</figcaption></figure>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== 5. Tools ===== -->
+            <section class="case-section" aria-labelledby="tools-title">
+                <div>
+                    <p class="eyebrow">5 · Tools</p>
+                    <h2 id="tools-title">Built with</h2>
+                </div>
+                <div>
+                    <dl class="details">
+                        <dt>App</dt>
+                        <dd>React, TypeScript, Vite and Tailwind CSS, with an offline service worker and MapLibre maps.</dd>
+                        <dt>Lobby</dt>
+                        <dd>Supabase: Postgres tables locked behind RPC functions, and a scheduled job that deletes every lobby after 18 hours.</dd>
+                        <dt>Hosting</dt>
+                        <dd>Netlify, with two small functions for the optional AI narration and route builder.</dd>
+                        <dt>Story</dt>
+                        <dd>A JSON story format laid out to match Arcweave, with its own checker.</dd>
+                        <dt>Testing</dt>
+                        <dd>Vitest unit tests, including WCAG AA contrast checks for both themes, and a simulation that plays thousands of random nights.</dd>
+                    </dl>
+                </div>
+            </section>
+
+            <!-- ===== 6. Outcome ===== -->
+            <section class="case-section" aria-labelledby="outcome-title">
+                <div>
+                    <p class="eyebrow">6 · Outcome</p>
+                    <h2 id="outcome-title">Tested before the first round</h2>
+                </div>
+                <div>
+                    <div class="stats">
+                        <p><span class="stat-number">4,500</span><span class="stat-label">simulated nights, all finished</span></p>
+                        <p><span class="stat-number">103</span><span class="stat-label">unit tests passing</span></p>
+                    </div>
+                    <p>The simulation plays 500 random nights for each of the nine spice and drinks settings and checks that every one reaches an ending with no dead ends. It also runs 47,250 team-nights through the lobby with 2 to 8 teams, all without problems. The game is live and playable on any phone.</p>
+                    <p><a href="https://twelve-pubs-galway.netlify.app" target="_blank" rel="noopener">Play 12 Pubs Galway<span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in new tab)</span></a></p>
+                    <!-- PLACEHOLDER: add how the first real night went (what players did, what you changed). -->
+                </div>
+            </section>
+
+            <!-- ===== 7. What I'd improve ===== -->
+            <!-- PLACEHOLDER: un-comment and write two or three honest points.
+            <section class="case-section" aria-labelledby="improve-title">
+                <div>
+                    <p class="eyebrow">7 · What I’d improve</p>
+                    <h2 id="improve-title">Next</h2>
+                </div>
+                <div><ul><li>…</li></ul></div>
+            </section>
+            -->
+
+            <p><a class="button button-outline" href="work.html">Back to all work</a></p>
+        </main>
+
+        <footer class="site-footer">
+            <p>&copy; 2026 Mikey Dunne</p>
+            <ul class="footer-links">
+                <li><a href="https://github.com/mikehub001">GitHub</a></li>
+                <li><a href="about.html#about-this-site">About this site</a></li>
+                <li><a href="accessibility.html">Accessibility</a></li>
+                <li><a href="contact.html">Get in touch</a></li>
+            </ul>
+        </footer>
+
+    </div>
+</body>
+</html>

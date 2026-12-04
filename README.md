@@ -10,6 +10,8 @@ Portfolio website for CS7026 Authoring for Digital Media, Assignment 1 (MSc Inte
 - `work.html` – All projects (context, role, process, outcome), with a filter
 - `gone.html` – Gone! case study (TES Startup Weekend 2026)
 - `identity-hotel.html` – Identity Hotel case study (MSc research project)
+- `yikes.html` – Yikes! case study (bike assistant for Dublin)
+- `twelve-pubs.html` – 12 Pubs Galway case study (interactive-narrative party game)
 - `about.html` – Background, skills, and "About this site" (the design rationale)
 - `contact.html` – Contact details and message form
 - `accessibility.html` – Accessibility statement
@@ -46,6 +48,8 @@ Room colours (one per project, used for borders, dots and labels, all at least 4
 | Aran Islands | `#2f7480` sea teal | The Atlantic around Inis Oírr |
 | 3D maze | `#5f6368` stone grey | Maze walls; not blue, so it never reads as a link |
 | Gone! | `#c2410c` orange | Gone!'s brand colour, darkened for contrast |
+| Yikes! | `#5f6400` hi-vis olive | Hi-vis yellow (cyclist safety), darkened for contrast; Yikes' own red would read as an error |
+| 12 Pubs Galway | `#7a3b6e` deep plum | A winter night out |
 
 **Type.** Montserrat (headings) and Lato (text) are the pair on my CV. One word per heading is set in Instrument Serif italic: a human note in a structured layout. Sizes follow a 1.25 scale from a 1.05rem body (`--step--1` to `--step-5`), with the two largest sizes fluid.
 
@@ -71,6 +75,17 @@ See `accessibility.html`. In short: skip link, visible focus, landmarks, heading
 - [ ] `identity-hotel.html` – two or three key sources from the literature review
 - [ ] `identity-hotel.html` – sketches or wireframes of the lo-fi prototype
 - [ ] `identity-hotel.html` – What I'd improve (after user testing)
+
+- [ ] `yikes.html` – home page screenshot (desktop) and four phone screenshots (photo check, stolen-bike watch, theft map, rides)
+- [ ] `yikes.html` – one sourced figure on Dublin bike theft, with its link
+- [ ] `yikes.html` – the Gone! team names
+- [ ] `yikes.html` – sketches or wireframes; What I'd improve
+- [ ] `twelve-pubs.html` – chapter screenshot, lobby, side rail and map screenshots, a short recording
+- [ ] `twelve-pubs.html` – branch-and-bottleneck diagram or Arcweave board screenshot
+- [ ] `twelve-pubs.html` – how the first real night went; What I'd improve
+- [ ] `work.html` and `index.html` – images for the Yikes! and 12 Pubs entries and cards
+
+Visible placeholders use the `.placeholder` class (a dashed amber box). Search for `PLACEHOLDER` to find them all; replace them before publishing.
 
 ## Built with
 

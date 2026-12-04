@@ -89,6 +89,8 @@
     --room-aran: #2f7480;     /* sea teal: the Atlantic around Inis Oírr (Aran Islands) */
     --room-maze: #5f6368;     /* stone grey: maze walls (3D maze); not blue, so it can't read as a link */
     --room-gone: #c2410c;     /* Gone!'s brand orange, darkened for contrast */
+    --room-yikes: #5f6400;    /* hi-vis yellow, darkened for contrast: cyclist safety (Yikes!) */
+    --room-pubs: #7a3b6e;     /* deep plum: a winter night out (12 Pubs Galway) */
 
     /* Type scale: ratio 1.25 from a 1.05rem body size */
     --font-body: "Lato", Arial, Helvetica, sans-serif;
@@ -484,6 +486,8 @@ figcaption {
 .room-aran    { --room: var(--room-aran); }
 .room-maze    { --room: var(--room-maze); }
 .room-gone    { --room: var(--room-gone); }
+.room-yikes   { --room: var(--room-yikes); }
+.room-pubs    { --room: var(--room-pubs); }
 
 
 /* ---------- 8. Home page ---------- */
@@ -1270,4 +1274,34 @@ main {
 .video-facade:hover .video-play {
     background-color: var(--color-action-strong);
     transform: scale(1.04);
+}
+
+
+/* ---------- 20. Screenshot placeholders (replace before publishing) ---------- */
+
+/* Dashed box that says exactly which image goes here */
+.placeholder {
+    display: grid;
+    place-items: center;
+    aspect-ratio: var(--ratio, 16 / 10);
+    padding: var(--space-5);
+    border: 2px dashed var(--color-warning);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-warning-bg);
+    color: var(--color-warning);
+    font-weight: 700;
+    text-align: center;
+}
+
+.placeholder.phone {
+    --ratio: 9 / 16;
+    max-width: 16em;
+    margin: 0 auto;
+}
+
+.figure-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12em, 1fr));
+    gap: var(--space-5);
+    margin-top: var(--space-5);
 }
