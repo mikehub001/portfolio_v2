@@ -330,7 +330,7 @@
             ["#c2410c", "#1b5e8c", "#5f6400", "#7a3b6e"].map(function (c, i) {
                 return "<i style=\"--c:" + c + ";--d:" + (-i * 0.6) + "s\"></i>";
             }).join("") + "</span>";
-        button.innerHTML = nameText.textContent.replace("i", "<span class=\"i-dot\">\u0131" + dot + "</span>");
+        button.innerHTML = nameText.textContent.replace("i", "<span class=\"i-dot\">i" + dot + "</span>");
         nameText.replaceWith(button);
 
         button.addEventListener("click", function () {

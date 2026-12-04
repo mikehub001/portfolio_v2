@@ -1409,6 +1409,10 @@ main {
     display: grid;
     grid-template-columns: repeat(2, 0.125em);
     grid-auto-rows: 0.125em;
+    padding: 0.02em;
+    /* A real "i" sits underneath (so the label matches the visible text);
+       the paper-coloured backing hides its ordinary dot */
+    background-color: var(--color-paper);
     transform: translateX(-50%);
 }
 
