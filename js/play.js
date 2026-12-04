@@ -202,6 +202,23 @@
         }
     });
 
+    // Fetch the next page while the pointer is on its way or pressing,
+    // so it has already arrived by the time the dissolve finishes
+    var prefetched = {};
+    function prefetch(event) {
+        var link = event.target.closest && event.target.closest("a.logo, a[data-play], .card h3 a");
+        if (!link || prefetched[link.href] || reduceMotion.matches || link.origin !== window.location.origin) {
+            return;
+        }
+        prefetched[link.href] = true;
+        var hint = document.createElement("link");
+        hint.rel = "prefetch";
+        hint.href = link.href;
+        document.head.appendChild(hint);
+    }
+    document.addEventListener("pointerover", prefetch, { passive: true });
+    document.addEventListener("pointerdown", prefetch, { passive: true });
+
     // Arriving from an animated click: assemble the page
     if (storage("get")) {
         storage("remove");
