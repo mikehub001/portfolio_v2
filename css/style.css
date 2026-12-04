@@ -564,12 +564,16 @@ figcaption {
     height: auto;
     aspect-ratio: 16 / 10;
     object-fit: cover;
-    object-position: top center;
     background-color: var(--color-paper);
 }
 
 .card img.shot {
     object-fit: contain;
+}
+
+/* Phone screenshots: show the top of the screen */
+.card img.top {
+    object-position: top center;
 }
 
 .card-body {
