@@ -25,7 +25,8 @@ Main navigation: Work, UX Design, Research, About, CV. Home is the logo; Contact
 - `css/style.css` – The single external stylesheet, built on design tokens
 - `js/work-filter.js`, `js/contact-form.js` – The only scripts; the site works without them
 - `fonts/` – Self-hosted fonts (SIL Open Font License)
-- `media/` – Images (AVIF, WebP and JPEG sizes) and video
+- `media/` – Images (AVIF, WebP and JPEG sizes), the sprite and video
+- `assets/screenshots/` – Playwright screenshots of the live project sites (WebP, desktop 1440px and phone 390px at 2x)
 
 ## Design rationale
 
@@ -70,12 +71,13 @@ Room colours (one per project, used for borders, dots and labels, all at least 4
 
 ## Playful layer
 
-`js/play.js`: on the home page a pixel me stands by my name. Clicking my name, the logo or a project card makes it run a few steps toward the link, the screen breaks into pixel blocks in the room colours, and the next page assembles (120 + 180 + 140 = 440ms of animation; under 600ms including the page load in tests).
+All in `js/play.js` (canvas and CSS, no libraries):
 
-- Links are ordinary links; without the script everything still works.
-- Keyboard activation, Ctrl/Cmd/Shift and middle clicks, new-tab and external links navigate normally with no effect.
-- `prefers-reduced-motion`: no running, no dissolve, instant navigation.
-- The sprite is decorative (`aria-hidden`), the blocks never catch clicks, the cursor is the system cursor, and an always-visible "Skip to work" link sits at the top of the hero.
+- **Name burst (home).** "Mikey Dunne" is a button (plain text without JavaScript). Clicking it scatters the name into glitchy pixel bits in the full site palette, pulls them together into the pixel character (read from `media/sprite-me.svg`), which then walks for about four seconds and stops. About 0.8s for the burst.
+- **Room pixel-fall.** Project cards and room buttons drop small pixels in that room's palette (its colour, two tints and a shade) and its shape, then the next page clears the last few. About 0.6s including the page load.
+- **Art sign.** "Art & experiments" (footer and end of Work) is a crooked pixel sign hanging on one nail. Hover: it wobbles. Click: the letters fall, the page turns into worms that burrow into holes, and the Art page opens with its own lighter, brighter palette. About 0.7s.
+- **Rooms by shape, not just colour:** hotel square, podcast circle, video triangle, Aran diamond, maze cross, Gone! star, Yikes! hexagon, party game pentagon. The shapes mark each room's label, card category and status, and the falling pixels.
+- **Rules:** keyboard activation, modified clicks, new-tab and external links navigate normally with no effect; `prefers-reduced-motion` turns off the burst, pixels, worms, walking and wobble (the name button just shows the character standing); overlays are `aria-hidden` and ignore the pointer; the cursor is the system cursor; "Skip to work" stays at the top of the hero.
 
 ## Accessibility and quality
 
@@ -92,14 +94,13 @@ See `accessibility.html`. In short: skip link, visible focus, landmarks, heading
 - [ ] `identity-hotel.html` – sketches or wireframes of the lo-fi prototype
 - [ ] `identity-hotel.html` – What I'd improve (after user testing)
 
-- [ ] `yikes.html` – home page screenshot (desktop) and four phone screenshots (photo check, stolen-bike watch, theft map, rides)
+- [ ] `yikes.html` – two phone screenshots that need a signed-in account: photo check and stolen-bike watch
 - [ ] `yikes.html` – one sourced figure on Dublin bike theft, with its link
 - [ ] `yikes.html` – the Gone! team names
 - [ ] `yikes.html` – sketches or wireframes; What I'd improve
-- [ ] `twelve-pubs.html` – chapter screenshot, lobby, side rail and map screenshots, a short recording
+- [ ] `twelve-pubs.html` – side rail and map screenshots (need a live lobby with several teams), a short recording
 - [ ] `twelve-pubs.html` – branch-and-bottleneck diagram or Arcweave board screenshot
 - [ ] `twelve-pubs.html` – how the first real night went; What I'd improve
-- [ ] `work.html` and `index.html` – images for the Yikes! and 12 Pubs entries and cards
 - [ ] `media/sprite-me.svg` – the final pixel-art sprite (keep the layout: two 12×16 frames side by side, standing then running)
 
 Visible placeholders use the `.placeholder` class (a dashed amber box). Search for `PLACEHOLDER` to find them all; replace them before publishing.
