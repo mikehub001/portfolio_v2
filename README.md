@@ -6,8 +6,14 @@ Portfolio website for CS7026 Authoring for Digital Media, Assignment 1 (MSc Inte
 
 ## Structure
 
+Main navigation: Work, UX Design, Research, About, CV. Home is the logo; Contact, Accessibility and Art & experiments are in the footer.
+
+
 - `index.html` – Home: introduction and featured projects
-- `work.html` – All projects (context, role, process, outcome), with a filter
+- `work.html` – All main projects (context, role, process, outcome), with a filter
+- `ux.html` – UX Design: the projects where the design work is about people and context
+- `research.html` – Research: projects that start with a question
+- `art.html` – Art & experiments: not in the main nav; linked from the footer and the bottom of Work
 - `gone.html` – Gone! case study (TES Startup Weekend 2026)
 - `identity-hotel.html` – Identity Hotel case study (MSc research project)
 - `yikes.html` – Yikes! case study (bike assistant for Dublin)

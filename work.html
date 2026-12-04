@@ -35,10 +35,10 @@
             <a class="logo" href="index.html">Mikey Dunne</a>
             <nav class="site-nav" aria-label="Main navigation">
                 <ul>
-                    <li><a href="index.html">Home</a></li>
                     <li><a href="work.html" aria-current="page">Work</a></li>
+                    <li><a href="ux.html">UX Design</a></li>
+                    <li><a href="research.html">Research</a></li>
                     <li><a href="about.html">About</a></li>
-                    <li><a href="contact.html">Contact</a></li>
                     <li><a class="nav-cv" href="media/Mikey_Dunne_CV.pdf" target="_blank" rel="noopener">CV<span class="visually-hidden"> (PDF, opens in new tab)</span></a></li>
                 </ul>
             </nav>
@@ -61,7 +61,6 @@
                         <li><button type="button" data-filter="product" aria-pressed="false">Product</button></li>
                         <li><button type="button" data-filter="research" aria-pressed="false">Research</button></li>
                         <li><button type="button" data-filter="sound" aria-pressed="false">Sound</button></li>
-                        <li><button type="button" data-filter="video" aria-pressed="false">Video</button></li>
                         <li><button type="button" data-filter="games" aria-pressed="false">Games</button></li>
                         <li><button type="button" data-filter="code" aria-pressed="false">Code</button></li>
                     </ul>
@@ -228,32 +227,6 @@
                 </figure>
             </section>
 
-            <!-- ===== Room 03: Art video (self-hosted mp4) ===== -->
-            <section class="project room-video" id="art-video" data-tags="video" aria-labelledby="video-title">
-                <div>
-                    <p class="eyebrow">Room 03</p>
-                    <h2 id="video-title">Art video</h2>
-                    <dl class="details">
-                        <dt>Context</dt>
-                        <dd>A recent project for the E3 Learning Foundry, on the theme of technology.</dd>
-                        <dt>My role</dt>
-                        <dd>Concept, filming and editing.</dd>
-                        <dt>Outcome</dt>
-                        <dd>A 19-second video piece.</dd>
-                    </dl>
-                    <div class="stats">
-                        <p><span class="stat-number">19</span><span class="stat-label">seconds</span></p>
-                    </div>
-                </div>
-                <figure class="media">
-                    <video controls preload="none" width="1200" height="801" poster="media/art-video-poster-1200.jpg">
-                        <source src="media/art-video.mp4" type="video/mp4">
-                        <a href="media/art-video.mp4">Download the art video (MP4)</a>.
-                    </video>
-                    <figcaption>Art video, 19 seconds.</figcaption>
-                </figure>
-            </section>
-
             <!-- ===== Room 04: Aran Islands podcast (linked screenshot of the project website) ===== -->
             <section class="project room-aran" id="aran-islands" data-tags="sound research" aria-labelledby="aran-title">
                 <div>
@@ -311,6 +284,9 @@
                 </figure>
             </section>
 
+            <!-- Small, clearly labelled way into the art page (it isn't in the main nav) -->
+            <p class="more-link"><a href="art.html">Art &amp; experiments →</a></p>
+
             <!-- Upcoming work -->
             <section class="section" aria-labelledby="upcoming-title">
                 <span class="status">Upcoming · January 2027</span>
@@ -322,10 +298,11 @@
         <footer class="site-footer">
             <p>&copy; 2026 Mikey Dunne</p>
             <ul class="footer-links">
+                <li><a href="contact.html">Contact</a></li>
                 <li><a href="https://github.com/mikehub001">GitHub</a></li>
                 <li><a href="about.html#about-this-site">About this site</a></li>
                 <li><a href="accessibility.html">Accessibility</a></li>
-                <li><a href="contact.html">Get in touch</a></li>
+                <li><a class="footer-art" href="art.html">Art &amp; experiments →</a></li>
             </ul>
         </footer>
 
