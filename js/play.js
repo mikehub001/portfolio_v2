@@ -1,11 +1,12 @@
 /* Playful layer. Three effects, one set of rules.
 
-   1. Name burst (home page): my name breaks into glitchy pixel bits in
-      the full site palette, the bits pull back together into a small
-      pixel character of me, and it walks for a few seconds. ~0.85s.
-   2. Room pixel-fall: project cards and room buttons drop small pixels
-      in that room's palette and shape, then the next page clears the
-      last few. Lower intensity than the name burst. ~0.5s.
+   1. Name dissolve (home page): the whole screen "snow crashes" into big
+      pixel blocks in the full site palette, then the blocks clear and some
+      of them fly together into a small pixel character of me, which walks
+      for a few seconds on the left. ~0.8s.
+   2. Room dissolve: project cards and section buttons play the same
+      dissolve, lighter: smaller blocks in that room's colours and shape,
+      fewer of them, shorter, and the next page clears the rest. ~0.45s.
    3. Art sign: the hanging "Art & experiments" letters fall off, the page
       turns into little worms that slither into holes, then the Art page
       opens. ~0.65s including the short fade-in.
@@ -27,9 +28,13 @@
     var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     var FLAG = "px-arrive";
 
-    // The site's main palette at full intensity (for the name burst)
-    var MAIN = ["#163853", "#1b5e8c", "#4f6f68", "#9cada7", "#b5523b",
-        "#875d0f", "#2f7480", "#c2410c", "#5f6400", "#7a3b6e"];
+    // The site's full palette, as in the original snow-crash dissolve
+    var MAIN = ["#163853", "#4f6f68", "#b5523b", "#875d0f", "#2f7480",
+        "#5f6368", "#c2410c", "#5f6400", "#7a3b6e", "#9cada7", "#1b5e8c"];
+
+    // The calmer earthy set (matches the header border), for section
+    // buttons that don't belong to a room
+    var EARTH = ["#4f6f68", "#163853", "#5f6368", "#875d0f", "#b5523b"];
 
     // Each room's shape, so rooms are told apart without colour.
     // Matches the shape markers in the stylesheet.
@@ -83,6 +88,24 @@
             }
         }
         window.requestAnimationFrame(frame);
+    }
+
+    // A screen-sized grid of cells in random order
+    function grid(w, h, size) {
+        var cols = Math.ceil(w / size);
+        var rows = Math.ceil(h / size);
+        var cells = [];
+        var i;
+        for (i = 0; i < cols * rows; i += 1) {
+            cells.push({ x: (i % cols) * size, y: Math.floor(i / cols) * size });
+        }
+        for (i = cells.length - 1; i > 0; i -= 1) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var swap = cells[i];
+            cells[i] = cells[j];
+            cells[j] = swap;
+        }
+        return cells;
     }
 
     function ease(t) {
@@ -228,79 +251,62 @@
         sprite.classList.add("is-walking");
     }
 
+    // The full snow-crash dissolve: blocks fill the screen, then clear while
+    // some of them fly together into the character
     function burst(button) {
-        var textRect = button.getBoundingClientRect();
         sprite.classList.remove("is-walking");
         sprite.classList.remove("is-hidden");
         sprite.style.visibility = "hidden";
         var target = sprite.getBoundingClientRect();
         var scale = target.width / 12;
 
-        // Sample the name's letters into particles
-        var style = window.getComputedStyle(button);
-        var off = document.createElement("canvas");
-        off.width = Math.ceil(textRect.width);
-        off.height = Math.ceil(textRect.height);
-        var oc = off.getContext("2d");
-        oc.font = style.fontWeight + " " + style.fontSize + " " + style.fontFamily;
-        if ("letterSpacing" in oc) {
-            oc.letterSpacing = style.letterSpacing;
-        }
-        oc.textBaseline = "middle";
-        oc.textAlign = "center";
-        oc.fillText(button.textContent.trim().toUpperCase(), off.width / 2, off.height / 2);
-        var data = oc.getImageData(0, 0, off.width, off.height).data;
-        var step = 3;
-        var bits = [];
-        for (var y = 0; y < off.height; y += step) {
-            for (var x = 0; x < off.width; x += step) {
-                if (data[(y * off.width + x) * 4 + 3] > 120) {
-                    var home = spritePixels[bits.length % spritePixels.length];
-                    var angle = Math.random() * Math.PI * 2;
-                    var dist = 30 + Math.random() * 90;
-                    bits.push({
-                        x0: textRect.left + x,
-                        y0: textRect.top + y,
-                        sx: textRect.left + x + Math.cos(angle) * dist,
-                        sy: textRect.top + y + Math.sin(angle) * dist * 0.7,
-                        tx: target.left + home.x * scale,
-                        ty: target.top + home.y * scale,
-                        colour: MAIN[Math.floor(Math.random() * MAIN.length)],
-                        finalColour: home.colour,
-                        size: 3 + Math.round(Math.random() * 2)
-                    });
-                }
-            }
-        }
+        var l = layer();
+        var size = Math.max(24, Math.round(Math.min(l.w, l.h) / 14));
+        var cells = grid(l.w, l.h, size);
+        cells.forEach(function (c) {
+            c.colour = MAIN[Math.floor(Math.random() * MAIN.length)];
+            c.glitch = Math.random() < 0.08 ? (Math.random() - 0.5) * size : 0;
+        });
+        // One flying block per pixel of the character
+        var flyers = spritePixels.map(function (px, i) {
+            var from = cells[i % cells.length];
+            return {
+                x0: from.x, y0: from.y, colour: from.colour, finalColour: px.colour,
+                tx: target.left + px.x * scale, ty: target.top + px.y * scale,
+                delay: Math.random() * 0.25
+            };
+        });
+        var rest = cells.slice(flyers.length);
 
         button.classList.add("is-bursting");
-        var l = layer();
-        var SCATTER = 300;
-        var GATHER = 400;
-        animate(SCATTER + GATHER, function (t, ms) {
-            l.ctx.clearRect(0, 0, l.w, l.h);
-            bits.forEach(function (b) {
-                var x;
-                var y;
-                var size = b.size;
-                var colour = b.colour;
-                if (ms < SCATTER) {
-                    // Scatter, with a little glitchy jitter
-                    var p = ease(ms / SCATTER);
-                    x = b.x0 + (b.sx - b.x0) * p + (Math.random() - 0.5) * 4;
-                    y = b.y0 + (b.sy - b.y0) * p + (Math.random() - 0.5) * 4;
-                } else {
-                    // Pull back together into the character
-                    var q = ease((ms - SCATTER) / GATHER);
-                    x = b.sx + (b.tx - b.sx) * q + (Math.random() - 0.5) * 3 * (1 - q);
-                    y = b.sy + (b.ty - b.sy) * q + (Math.random() - 0.5) * 3 * (1 - q);
-                    size = b.size + (scale - b.size) * q;
-                    if (q > 0.7) {
-                        colour = b.finalColour;
-                    }
+        var COVER = 330;
+        var GATHER = 470;
+        animate(COVER + GATHER, function (t, ms) {
+            var ctx = l.ctx;
+            ctx.clearRect(0, 0, l.w, l.h);
+            if (ms < COVER) {
+                // Blocks crash in, in random order, a few of them glitching sideways
+                var shown = Math.round(cells.length * ease(ms / COVER));
+                for (var i = 0; i < shown; i += 1) {
+                    var c = cells[i];
+                    ctx.fillStyle = c.colour;
+                    ctx.fillRect(c.x + (i > shown - 30 ? c.glitch : 0), c.y, size, size);
                 }
-                l.ctx.fillStyle = colour;
-                l.ctx.fillRect(Math.round(x), Math.round(y), size, size);
+                return;
+            }
+            var g = (ms - COVER) / GATHER;
+            // The rest clear away in random order over the first 70%
+            var left = Math.round(rest.length * (1 - Math.min(1, g / 0.7)));
+            for (var k = 0; k < left; k += 1) {
+                ctx.fillStyle = rest[k].colour;
+                ctx.fillRect(rest[k].x, rest[k].y, size, size);
+            }
+            // The flyers shrink and pull together into the character
+            flyers.forEach(function (f) {
+                var q = ease(Math.max(0, Math.min(1, (g - f.delay) / (1 - f.delay))));
+                var s2 = size + (scale - size) * q;
+                ctx.fillStyle = q > 0.6 ? f.finalColour : f.colour;
+                ctx.fillRect(Math.round(f.x0 + (f.tx - f.x0) * q), Math.round(f.y0 + (f.ty - f.y0) * q), s2, s2);
             });
         }, function () {
             l.canvas.remove();
@@ -332,7 +338,7 @@
     }
 
     // ======================================================================
-    // 2. Room pixel-fall (cards and room buttons)
+    // 2. Room dissolve (cards and section buttons)
     // ======================================================================
 
     function roomOf(link) {
@@ -341,12 +347,10 @@
         }
         var el = link.closest("[class*='room-']");
         var match = el && el.className.match(/room-([a-z]+)/);
-        if (!match) {
-            return null;
-        }
-        var base = window.getComputedStyle(el).getPropertyValue("--room").trim();
-        if (!/^#[0-9a-f]{6}$/i.test(base)) {
-            return null;
+        var base = match && window.getComputedStyle(el).getPropertyValue("--room").trim();
+        if (!base || !/^#[0-9a-f]{6}$/i.test(base)) {
+            // A section button outside any room: the calm earthy colours
+            return { shape: "square", palette: EARTH };
         }
         return {
             shape: SHAPES[match[1]] || "square",
@@ -355,33 +359,34 @@
         };
     }
 
-    // Small shapes fall while a paper-coloured veil fades in
-    function pixelFall(room, ms, veilFrom, veilTo, done) {
+    // The lighter dissolve: smaller blocks in the room's shape and colours,
+    // only about 40% of the screen, over a paper-coloured veil.
+    // Leaving, blocks crash in; arriving, the same pattern clears away.
+    function roomDissolve(room, ms, leaving, done) {
         var l = layer();
-        var count = Math.round(l.w / 14);
-        var drops = [];
-        for (var i = 0; i < count; i += 1) {
-            drops.push({
-                x: Math.random() * l.w,
-                y: -Math.random() * l.h * 0.5,
-                v: l.h * (0.9 + Math.random() * 0.8),
-                size: 6 + Math.round(Math.random() * 5),
-                colour: room.palette[i % room.palette.length]
-            });
-        }
+        var size = Math.max(10, Math.round(Math.min(l.w, l.h) / 36));
+        var cells = grid(l.w, l.h, size).filter(function () {
+            return Math.random() < 0.4;
+        });
+        cells.forEach(function (c, i) {
+            c.colour = room.palette[i % room.palette.length];
+        });
         animate(ms, function (t) {
-            l.ctx.clearRect(0, 0, l.w, l.h);
-            l.ctx.globalAlpha = veilFrom + (veilTo - veilFrom) * t;
-            l.ctx.fillStyle = "#f4f5f2";
-            l.ctx.fillRect(0, 0, l.w, l.h);
-            l.ctx.globalAlpha = 1;
-            drops.forEach(function (d) {
-                l.ctx.fillStyle = d.colour;
-                drawShape(l.ctx, room.shape, d.x, d.y + d.v * t, d.size);
-            });
+            var p = leaving ? ease(t) : 1 - t;
+            var ctx = l.ctx;
+            ctx.clearRect(0, 0, l.w, l.h);
+            ctx.globalAlpha = 0.92 * p;
+            ctx.fillStyle = "#f4f5f2";
+            ctx.fillRect(0, 0, l.w, l.h);
+            ctx.globalAlpha = 1;
+            var shown = Math.round(cells.length * p);
+            for (var i = 0; i < shown; i += 1) {
+                ctx.fillStyle = cells[i].colour;
+                drawShape(ctx, room.shape, cells[i].x + 1, cells[i].y + 1, size - 2);
+            }
         }, function () {
             if (done) {
-                done(l);
+                done();
             } else {
                 l.canvas.remove();
             }
@@ -498,8 +503,8 @@
                     navigate(link.href, { kind: "room", room: room });
                 }
             };
-            window.setTimeout(leave, 450); // safety net
-            pixelFall(room, 300, 0, 0.92, leave);
+            window.setTimeout(leave, 420); // safety net
+            roomDissolve(room, 260, true, leave);
         }
     });
 
@@ -510,7 +515,7 @@
     var arrival = store();
     if (arrival && !reduceMotion.matches) {
         if (arrival.kind === "room" && arrival.room) {
-            pixelFall(arrival.room, 180, 0.92, 0);
+            roomDissolve(arrival.room, 170, false);
         } else if (arrival.kind === "art") {
             document.documentElement.classList.add("arrive-fade");
         }
