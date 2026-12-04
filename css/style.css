@@ -1316,3 +1316,79 @@ main {
     border-top: 1px solid var(--color-line);
     font-weight: 700;
 }
+
+
+/* ---------- 22. Playful layer (js/play.js) ----------
+   Never blocks the work: the "Skip to work" link is always visible,
+   the sprite is decorative, and reduced motion turns it all off. */
+
+.skip-to-work {
+    margin: 0 0 var(--space-5);
+    font-size: var(--step--1);
+    font-weight: 700;
+}
+
+/* My name with the pixel me standing beside it */
+.hero-name {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: var(--space-3);
+    margin: 0 0 var(--space-4);
+    font-family: var(--font-heading);
+    font-size: var(--step-1);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.hero-name a {
+    color: var(--color-brand);
+}
+
+/* PLACEHOLDER sprite sheet: two 12x16 frames, drawn at 4x */
+.me {
+    flex: none;
+    width: 48px;
+    height: 64px;
+    background: url("../media/sprite-me.svg") 0 0 / 96px 64px no-repeat;
+    image-rendering: pixelated;
+    transform: translateX(var(--run-x, 0)) scaleX(var(--face, 1));
+    transition: transform 120ms linear;
+}
+
+/* Running: swap frames every 60ms */
+.me.is-running {
+    animation: me-run 120ms steps(1) infinite;
+}
+
+@keyframes me-run {
+    0% {
+        background-position: -48px 0;
+    }
+    50% {
+        background-position: 0 0;
+    }
+}
+
+/* The pixel blocks sit over everything but never catch clicks */
+.px-layer {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 100;
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .me,
+    .me.is-running {
+        animation: none;
+        transform: none;
+    }
+
+    .px-layer {
+        display: none;
+    }
+}

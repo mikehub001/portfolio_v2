@@ -67,6 +67,15 @@ Room colours (one per project, used for borders, dots and labels, all at least 4
 
 **Looks match function.** Anything you can click is blue and underlined, or a filled/outlined blue pill. Anything that only describes (disciplines, status, tags, skills) is flat text with no border, fill or hover.
 
+## Playful layer
+
+`js/play.js`: on the home page a pixel me stands by my name. Clicking my name, the logo or a project card makes it run a few steps toward the link, the screen breaks into pixel blocks in the room colours, and the next page assembles (120 + 180 + 140 = 440ms of animation; under 600ms including the page load in tests).
+
+- Links are ordinary links; without the script everything still works.
+- Keyboard activation, Ctrl/Cmd/Shift and middle clicks, new-tab and external links navigate normally with no effect.
+- `prefers-reduced-motion`: no running, no dissolve, instant navigation.
+- The sprite is decorative (`aria-hidden`), the blocks never catch clicks, the cursor is the system cursor, and an always-visible "Skip to work" link sits at the top of the hero.
+
 ## Accessibility and quality
 
 See `accessibility.html`. In short: skip link, visible focus, landmarks, heading order, alt text, AA contrast, reduced motion, an accessible form (errors with icon + text, `aria-invalid`, `aria-describedby`, `role="alert"`), valid HTML and CSS (W3C validators), and modern images with fixed dimensions so nothing shifts as it loads.
@@ -90,6 +99,7 @@ See `accessibility.html`. In short: skip link, visible focus, landmarks, heading
 - [ ] `twelve-pubs.html` – branch-and-bottleneck diagram or Arcweave board screenshot
 - [ ] `twelve-pubs.html` – how the first real night went; What I'd improve
 - [ ] `work.html` and `index.html` – images for the Yikes! and 12 Pubs entries and cards
+- [ ] `media/sprite-me.svg` – the final pixel-art sprite (keep the layout: two 12×16 frames side by side, standing then running)
 
 Visible placeholders use the `.placeholder` class (a dashed amber box). Search for `PLACEHOLDER` to find them all; replace them before publishing.
 
