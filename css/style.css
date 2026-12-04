@@ -1742,3 +1742,12 @@ body:not(.art-page) .site-header::before {
     font-size: 0.8125rem;
     line-height: 1.5;
 }
+
+
+/* ---------- 26. Skill groups on the About page (match the CV) ---------- */
+
+.skills-label {
+    margin: var(--space-4) 0 var(--space-2);
+    font-size: var(--step-0);
+    color: var(--color-ink);
+}
