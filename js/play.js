@@ -242,10 +242,10 @@
     }
 
     function walk() {
-        // Walk left from beside the name and back, then stand still
+        // Walk right along my name and back to the left, then stand still
         // (stops after a few seconds, so nothing keeps moving on screen)
-        var room = Math.max(0, Math.min(140, sprite.getBoundingClientRect().left - 16));
-        sprite.style.setProperty("--walk", -room + "px");
+        var room = Math.max(40, Math.min(160, sprite.parentNode.getBoundingClientRect().width * 0.3));
+        sprite.style.setProperty("--walk", room + "px");
         sprite.classList.remove("is-walking");
         void sprite.offsetWidth; // restart the animation
         sprite.classList.add("is-walking");
@@ -323,8 +323,14 @@
         var button = document.createElement("button");
         button.type = "button";
         button.className = "name-burst";
-        button.innerHTML = nameText.innerHTML +
-            "<span class=\"visually-hidden\"> (show my pixel character)</span>";
+        // The i's dot becomes a little cluster of pixels: the hint that the
+        // name does something. The label is what screen readers hear.
+        button.setAttribute("aria-label", "Mikey Dunne \u2014 play intro");
+        var dot = "<span class=\"px-dot\" aria-hidden=\"true\">" +
+            ["#c2410c", "#1b5e8c", "#5f6400", "#7a3b6e"].map(function (c, i) {
+                return "<i style=\"--c:" + c + ";--d:" + (-i * 0.6) + "s\"></i>";
+            }).join("") + "</span>";
+        button.innerHTML = nameText.textContent.replace("i", "<span class=\"i-dot\">\u0131" + dot + "</span>");
         nameText.replaceWith(button);
 
         button.addEventListener("click", function () {

@@ -498,21 +498,25 @@ figcaption {
 /* ---------- 8. Home page ---------- */
 
 .hero {
-    text-align: center;
-    padding: var(--space-9) 0 var(--space-8);
+    text-align: left;
+    padding: var(--space-8) 0 var(--space-8);
 }
 
 .hero h1 {
     font-size: var(--step-5);
     max-width: 12em;
-    margin: 0 auto var(--space-5);
+    margin: 0 0 var(--space-5);
 }
 
 .hero .intro {
     font-size: var(--step-1);
     color: var(--color-muted);
     max-width: 32em;
-    margin: 0 auto;
+    margin: 0;
+}
+
+.hero .discipline-list {
+    justify-content: flex-start;
 }
 
 .hero .button {
@@ -1350,55 +1354,100 @@ main {
 }
 
 .skip-to-work {
-    margin: 0 0 var(--space-5);
+    margin: 0 0 var(--space-7);
+    font-family: var(--font-body);
     font-size: var(--step--1);
-    font-weight: 700;
 }
 
-/* My name with room for the pixel character beside it */
+/* A quiet text link, muted until hovered (5.6:1 on paper) */
+.skip-to-work a {
+    color: var(--color-muted);
+    text-decoration: none;
+}
+
+.skip-to-work a:hover {
+    color: var(--color-action);
+    text-decoration: underline;
+}
+
+/* My name, left-aligned. The pixel character stands on it, on the left */
 .hero-name {
-    display: flex;
-    justify-content: center;
-    align-items: flex-end;
-    gap: var(--space-3);
-    margin: 0 0 var(--space-4);
+    position: relative;
+    margin: 0 0 var(--space-3);
     font-family: var(--font-heading);
-    font-size: var(--step-1);
+    font-size: var(--step-2);
     font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    letter-spacing: 0.01em;
     color: var(--color-brand);
 }
 
-/* The name as a button (added by the script): a dashed underline in the
-   link colour shows it does something */
+/* The name as a button (added by the script). The hint that it does
+   something is the dot on the i: a little cluster of pixels */
 .name-burst {
     font: inherit;
     letter-spacing: inherit;
-    text-transform: inherit;
     color: var(--color-brand);
     background: none;
     border: 0;
-    padding: 0 0 2px;
-    border-bottom: 2px dashed var(--color-action);
+    padding: 0;
     cursor: pointer;
-}
-
-.name-burst:hover {
-    border-bottom-style: solid;
 }
 
 .name-burst.is-bursting {
     color: transparent;
-    border-bottom-color: transparent;
 }
 
-/* PLACEHOLDER sprite sheet: two 12x16 frames, drawn at 4x */
+.name-burst .i-dot {
+    position: relative;
+}
+
+/* Four pixels where the i's dot goes, in the burst colours */
+.px-dot {
+    position: absolute;
+    left: 50%;
+    top: 0.13em;
+    display: grid;
+    grid-template-columns: repeat(2, 0.125em);
+    grid-auto-rows: 0.125em;
+    transform: translateX(-50%);
+}
+
+.px-dot i {
+    background-color: var(--c);
+    animation: px-shimmer 2.4s ease-in-out 4;
+    animation-delay: var(--d);
+}
+
+.name-burst:hover .px-dot i,
+.name-burst:focus-visible .px-dot i {
+    animation-iteration-count: infinite;
+}
+
+.name-burst.is-bursting .px-dot {
+    visibility: hidden;
+}
+
+@keyframes px-shimmer {
+    0%, 100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    50% {
+        opacity: 0.45;
+        transform: translateY(-0.03em);
+    }
+}
+
+/* PLACEHOLDER sprite sheet: two 12x16 frames, drawn at 3x.
+   It stands on top of my name, at the left */
 .me {
-    flex: none;
-    width: 48px;
-    height: 64px;
-    background: url("../media/sprite-me.svg") 0 0 / 96px 64px no-repeat;
+    position: absolute;
+    left: 0;
+    bottom: 100%;
+    margin-bottom: 2px;
+    width: 36px;
+    height: 48px;
+    background: url("../media/sprite-me.svg") 0 0 / 72px 48px no-repeat;
     image-rendering: pixelated;
 }
 
@@ -1406,14 +1455,14 @@ main {
     visibility: hidden;
 }
 
-/* Walk left and back for four seconds, then stand still */
+/* Walk right and back for four seconds, then stand still, on the left */
 .me.is-walking {
     animation: me-step 240ms steps(1) 16, me-walk 3.84s linear 1;
 }
 
 @keyframes me-step {
     0% {
-        background-position: -48px 0;
+        background-position: -36px 0;
     }
     50% {
         background-position: 0 0;
@@ -1422,16 +1471,16 @@ main {
 
 @keyframes me-walk {
     0% {
-        transform: translateX(0) scaleX(-1);
+        transform: translateX(0) scaleX(1);
     }
     48% {
-        transform: translateX(var(--walk, -120px)) scaleX(-1);
+        transform: translateX(var(--walk, 120px)) scaleX(1);
     }
     52% {
-        transform: translateX(var(--walk, -120px)) scaleX(1);
+        transform: translateX(var(--walk, 120px)) scaleX(-1);
     }
     100% {
-        transform: translateX(0) scaleX(1);
+        transform: translateX(0) scaleX(-1);
     }
 }
 
@@ -1579,6 +1628,7 @@ main {
 /* Reduced motion: no walking, no wobble, no falling letters, no overlays */
 @media (prefers-reduced-motion: reduce) {
     .me.is-walking,
+    .px-dot i,
     .art-sign:hover .sign {
         animation: none;
     }

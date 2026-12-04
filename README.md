@@ -73,11 +73,12 @@ Room colours (one per project, used for borders, dots and labels, all at least 4
 
 All in `js/play.js` (canvas and CSS, no libraries):
 
-- **Name burst (home).** "Mikey Dunne" is a button (plain text without JavaScript). Clicking it scatters the name into glitchy pixel bits in the full site palette, pulls them together into the pixel character (read from `media/sprite-me.svg`), which then walks for about four seconds and stops. About 0.8s for the burst.
-- **Room pixel-fall.** Project cards and room buttons drop small pixels in that room's palette (its colour, two tints and a shade) and its shape, then the next page clears the last few. About 0.6s including the page load.
+- **Name dissolve (home).** "Mikey Dunne" is a button (plain text without JavaScript); the dot on its i is a small shimmering cluster of pixels, the hint that it does something. Clicking it plays the original full-screen "snow crash" dissolve in the full site palette, then some of the blocks fly together into the pixel character (read from `media/sprite-me.svg`), which walks right along the name and back on the left for about four seconds. About 0.8s for the dissolve.
+- **Room dissolve.** Project cards and section buttons play a lighter version: smaller blocks in that room's colours (its colour, two tints and a shade) and shape, covering only part of the screen, then the next page clears them. Buttons outside a room use the earthy border colours. About 0.55s including the page load.
+- **Pixel border.** Every page except Art has a chunky pixel border along the bottom of the header, in the earthy colours of the original dissolve; on a project page a few blocks take that room's colour. The Art page keeps its bright stripes.
 - **Art sign.** "Art & experiments" (footer and end of Work) is a crooked pixel sign hanging on one nail. Hover: it wobbles. Click: the letters fall, the page turns into worms that burrow into holes, and the Art page opens with its own lighter, brighter palette. About 0.7s.
 - **Rooms by shape, not just colour:** hotel square, podcast circle, video triangle, Aran diamond, maze cross, Gone! star, Yikes! hexagon, party game pentagon. The shapes mark each room's label, card category and status, and the falling pixels.
-- **Rules:** keyboard activation, modified clicks, new-tab and external links navigate normally with no effect; `prefers-reduced-motion` turns off the burst, pixels, worms, walking and wobble (the name button just shows the character standing); overlays are `aria-hidden` and ignore the pointer; the cursor is the system cursor; "Skip to work" stays at the top of the hero.
+- **Rules:** keyboard activation, modified clicks, new-tab and external links navigate normally with no effect; `prefers-reduced-motion` turns off the burst, pixels, worms, walking and wobble (the name button just shows the character standing); overlays are `aria-hidden` and ignore the pointer; the cursor is the system cursor; "View work →" stays at the top of the hero.
 
 ## Accessibility and quality
 
