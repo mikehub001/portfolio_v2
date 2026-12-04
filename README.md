@@ -38,7 +38,8 @@ Main navigation: Work, UX Design, Research, About, CV. Home is the logo; Contact
 | Brand | `--color-brand` | `#163853` navy | My CV heading colour: my name and headings | 11.1:1 on paper, 5.2:1 on sage |
 | Header band | `--color-band` | `#9cada7` sage | My CV header band, so CV and site match | (background) |
 | Text | `--color-ink` / `--color-muted` | `#323b4c` / `#5d6573` | My CV slate; muted for secondary text | 10.3:1 / 5.4:1 on paper |
-| Action | `--color-action` | `#1b5e8c` blue | Only ever means "you can click this", following the web's own link convention | 6.3:1 on paper; white on it 6.9:1 |
+| Buttons | `--color-button` | `#163853` navy pill, deep sage on hover | My CV navy, as in the first version of the site; the pill shape marks it as a button | white on it 12.0:1 (hover 5.5:1) |
+| Links | `--color-action` | `#1b5e8c` blue, underlined | Text links and focus rings, following the web's own link convention | 6.3:1 on paper |
 | Success | `--color-success` | `#2d6a3e` green | Something worked | 5.6:1 on its tint |
 | Error | `--color-error` | `#b3261e` red | Something needs fixing | 5.6:1 on its tint |
 | Warning | `--color-warning` | `#8a5300` amber | Worth knowing before you act | 5.7:1 on its tint |
@@ -65,7 +66,7 @@ Room colours (one per project, used for borders, dots and labels, all at least 4
 
 **Motion.** Short and purposeful: cards and linked screenshots lift on hover, pages fade in over 250ms. Everything is switched off under `prefers-reduced-motion`.
 
-**Looks match function.** Anything you can click is blue and underlined, or a filled/outlined blue pill. Anything that only describes (disciplines, status, tags, skills) is flat text with no border, fill or hover.
+**Looks match function.** Anything you can click is a blue underlined link, or a filled/outlined navy pill. Anything that only describes (disciplines, status, tags, skills) is flat text with no border, fill or hover.
 
 ## Playful layer
 

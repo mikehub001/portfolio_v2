@@ -72,6 +72,11 @@
     --color-action-tint: #e3edf5;  /* hover wash behind outlined buttons */
     --color-on-action: #ffffff;    /* text on an action fill. 6.9:1 */
 
+    /* Buttons: my CV navy, as in the first version of the site.
+       Text links stay blue; buttons are told apart by their pill shape. */
+    --color-button: #163853;       /* white text on it: 12.0:1 */
+    --color-button-hover: #4f6f68; /* deep sage; white text on it: 5.5:1 */
+
     /* Feedback: only ever used for these meanings */
     --color-success: #2d6a3e;      /* 5.6:1 on its tint */
     --color-success-bg: #e6f2ea;
@@ -367,9 +372,9 @@ figcaption {
 .button {
     display: inline-block;
     padding: var(--space-3) var(--space-5);
-    background-color: var(--color-action);
+    background-color: var(--color-button);
     color: var(--color-on-action);
-    border: 2px solid var(--color-action);
+    border: 2px solid var(--color-button);
     text-decoration: none;
     font-weight: 700;
     border-radius: var(--radius-pill);
@@ -378,8 +383,8 @@ figcaption {
 }
 
 .button:hover {
-    background-color: var(--color-action-strong);
-    border-color: var(--color-action-strong);
+    background-color: var(--color-button-hover);
+    border-color: var(--color-button-hover);
     color: var(--color-on-action);
 }
 
@@ -389,12 +394,12 @@ figcaption {
 
 .button-outline {
     background-color: transparent;
-    color: var(--color-action);
+    color: var(--color-button);
 }
 
 .button-outline:hover {
-    background-color: var(--color-action);
-    border-color: var(--color-action);
+    background-color: var(--color-button);
+    border-color: var(--color-button);
 }
 
 .link-row {
@@ -551,11 +556,20 @@ figcaption {
     outline-offset: 3px;
 }
 
+/* Every card image sits in the same 16:10 frame, so cards line up.
+   Screenshots are 16:10 themselves, so they always show whole
+   (contain, never cropped); other images crop from the top. */
 .card img {
     width: 100%;
     height: auto;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 16 / 10;
     object-fit: cover;
+    object-position: top center;
+    background-color: var(--color-paper);
+}
+
+.card img.shot {
+    object-fit: contain;
 }
 
 .card-body {
@@ -626,9 +640,9 @@ figcaption {
     font-size: var(--step--1);
     padding: var(--space-2) var(--space-4);
     min-height: 44px;
-    color: var(--color-action);
+    color: var(--color-button);
     background-color: var(--color-surface);
-    border: 2px solid var(--color-action);
+    border: 2px solid var(--color-button);
     border-radius: var(--radius-pill);
     cursor: pointer;
     transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
@@ -640,7 +654,7 @@ figcaption {
 
 /* Pressed: filled, plus a tick, so it isn't shown by colour alone */
 .filter-buttons button[aria-pressed="true"] {
-    background-color: var(--color-action);
+    background-color: var(--color-button);
     color: var(--color-on-action);
 }
 
@@ -769,7 +783,7 @@ figcaption {
     right: var(--space-3);
     bottom: var(--space-3);
     padding: var(--space-1) var(--space-3);
-    background-color: var(--color-action);
+    background-color: var(--color-button);
     color: var(--color-on-action);
     font-size: var(--step--1);
     font-weight: 700;
@@ -784,7 +798,7 @@ figcaption {
 
 .preview-link:hover .preview-label {
     transform: translateY(-4px);
-    background-color: var(--color-action-strong);
+    background-color: var(--color-button-hover);
 }
 
 
@@ -961,6 +975,7 @@ figcaption {
 .sw-band    { --swatch: var(--color-band); }
 .sw-ink     { --swatch: var(--color-ink); }
 .sw-action  { --swatch: var(--color-action); }
+.sw-button  { --swatch: var(--color-button); }
 .sw-success { --swatch: var(--color-success); }
 .sw-error   { --swatch: var(--color-error); }
 .sw-warning { --swatch: var(--color-warning); }
@@ -1263,7 +1278,7 @@ main {
 .video-play {
     position: absolute;
     padding: var(--space-3) var(--space-5);
-    background-color: var(--color-action);
+    background-color: var(--color-button);
     color: var(--color-on-action);
     font-weight: 700;
     border-radius: var(--radius-pill);
@@ -1272,7 +1287,7 @@ main {
 }
 
 .video-facade:hover .video-play {
-    background-color: var(--color-action-strong);
+    background-color: var(--color-button-hover);
     transform: scale(1.04);
 }
 
