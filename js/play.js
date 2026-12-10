@@ -40,7 +40,8 @@
     // Matches the shape markers in the stylesheet.
     var SHAPES = {
         hotel: "square", podcast: "circle", video: "triangle", aran: "diamond",
-        maze: "cross", gone: "star", yikes: "hexagon", pubs: "pentagon"
+        maze: "cross", gone: "star", yikes: "hexagon", pubs: "pentagon",
+        vinted: "vee"
     };
 
     // ---------- Small helpers ----------
@@ -147,6 +148,15 @@
             var t = size / 3;
             ctx.rect(x + t, y, t, size);
             ctx.rect(x, y + t, size, t);
+        } else if (shape === "vee") {
+            // A V, matching the Vinted room's clip-path
+            ctx.moveTo(x, y);
+            ctx.lineTo(x + size * 0.32, y);
+            ctx.lineTo(cx, y + size * 0.58);
+            ctx.lineTo(x + size * 0.68, y);
+            ctx.lineTo(x + size, y);
+            ctx.lineTo(x + size * 0.62, y + size);
+            ctx.lineTo(x + size * 0.38, y + size);
         } else if (shape === "hexagon" || shape === "pentagon" || shape === "star") {
             var sides = shape === "hexagon" ? 6 : 5;
             var points = shape === "star" ? 10 : sides;
