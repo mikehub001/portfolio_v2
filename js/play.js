@@ -41,7 +41,7 @@
     var SHAPES = {
         hotel: "square", podcast: "circle", video: "triangle", aran: "diamond",
         maze: "cross", gone: "star", yikes: "hexagon", pubs: "pentagon",
-        vinted: "vee"
+        vinted: "vee", supermacs: "sail"
     };
 
     // ---------- Small helpers ----------
@@ -148,6 +148,16 @@
             var t = size / 3;
             ctx.rect(x + t, y, t, size);
             ctx.rect(x, y + t, size, t);
+        } else if (shape === "sail") {
+            // A sail over a hull, matching the Supermac's room's clip-path
+            ctx.moveTo(x + size * 0.4, y);
+            ctx.lineTo(x + size * 0.9, y + size * 0.66);
+            ctx.lineTo(x, y + size * 0.66);
+            ctx.closePath();
+            ctx.moveTo(x, y + size * 0.74);
+            ctx.lineTo(x + size, y + size * 0.74);
+            ctx.lineTo(x + size * 0.82, y + size);
+            ctx.lineTo(x + size * 0.18, y + size);
         } else if (shape === "vee") {
             // A V, matching the Vinted room's clip-path
             ctx.moveTo(x, y);

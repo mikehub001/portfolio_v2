@@ -97,6 +97,7 @@
     --room-yikes: #5f6400;    /* hi-vis yellow, darkened for contrast: cyclist safety (Yikes!) */
     --room-pubs: #7a3b6e;     /* deep plum: a winter night out (12 Pubs Galway) */
     --room-vinted: #353c72;   /* indigo, the lead colour of the rebrand concept: 9.4:1 */
+    --room-supermacs: #8e1f22; /* Hooker Red, the lead colour of the Supermac’s concept: 8.1:1 */
 
     /* Type scale: ratio 1.25 from a 1.05rem body size */
     --font-body: "Lato", Arial, Helvetica, sans-serif;
@@ -495,6 +496,7 @@ figcaption {
 .room-yikes   { --room: var(--room-yikes); }
 .room-pubs    { --room: var(--room-pubs); }
 .room-vinted  { --room: var(--room-vinted); }
+.room-supermacs { --room: var(--room-supermacs); }
 
 
 /* ---------- 8. Home page ---------- */
@@ -1516,6 +1518,8 @@ main {
 .room-yikes   { --shape: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0 50%); }
 .room-pubs    { --shape: polygon(50% 0, 100% 38%, 82% 100%, 18% 100%, 0 38%); }
 .room-vinted  { --shape: polygon(0 0, 32% 0, 50% 58%, 68% 0, 100% 0, 62% 100%, 38% 100%); }
+/* A sail over a hull, like the Supermac’s concept’s app mark */
+.room-supermacs { --shape: polygon(40% 0, 90% 66%, 0 66%, 0 74%, 100% 74%, 82% 100%, 18% 100%, 0 74%, 0 66%); }
 
 .discipline-list li::before,
 .status::before {
@@ -1724,6 +1728,7 @@ body:not(.art-page) .site-header::before {
 :root:has(main.room-yikes)  { --border-room: var(--room-yikes); }
 :root:has(main.room-pubs)   { --border-room: var(--room-pubs); }
 :root:has(main.room-vinted) { --border-room: var(--room-vinted); }
+:root:has(main.room-supermacs) { --border-room: var(--room-supermacs); }
 
 /* Smaller blocks on phones */
 @media (max-width: 750px) {
@@ -1772,3 +1777,10 @@ body:not(.art-page) .site-header::before {
 .sw-v-peach     { --swatch: #f6a18d; }
 .sw-v-cream     { --swatch: #f7efdc; }
 .sw-v-black     { --swatch: #252525; }
+
+/* Supermac’s rebrand concept */
+.sw-s-red     { --swatch: #8e1f22; }
+.sw-s-plaster { --swatch: #f0d5c8; }
+.sw-s-bone    { --swatch: #fbf7f0; }
+.sw-s-bay     { --swatch: #24465a; }
+.sw-s-pitch   { --swatch: #1a1614; }
