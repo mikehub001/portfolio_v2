@@ -41,7 +41,7 @@
     var SHAPES = {
         hotel: "square", podcast: "circle", video: "triangle", aran: "diamond",
         maze: "cross", gone: "star", yikes: "hexagon", pubs: "pentagon",
-        vinted: "vee", supermacs: "sail"
+        vinted: "vee", supermacs: "sail", sound: "plate"
     };
 
     // ---------- Small helpers ----------
@@ -148,6 +148,9 @@
             var t = size / 3;
             ctx.rect(x + t, y, t, size);
             ctx.rect(x, y + t, size, t);
+        } else if (shape === "plate") {
+            // A dinner plate seen from the side, matching the sound room's clip-path
+            ctx.ellipse(cx, cy, r, r * 0.64, 0, 0, Math.PI * 2);
         } else if (shape === "sail") {
             // A sail over a hull, matching the Supermac's room's clip-path
             ctx.moveTo(x + size * 0.4, y);

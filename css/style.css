@@ -98,6 +98,7 @@
     --room-pubs: #7a3b6e;     /* deep plum: a winter night out (12 Pubs Galway) */
     --room-vinted: #353c72;   /* indigo, the lead colour of the rebrand concept: 9.4:1 */
     --room-supermacs: #8e1f22; /* Hooker Red, the lead colour of the Supermac’s concept: 8.1:1 */
+    --room-sound: #5b4a8a;     /* dusk violet: a dinner table at night (Three Guys soundscape) */
 
     /* Type scale: ratio 1.25 from a 1.05rem body size */
     --font-body: "Lato", Arial, Helvetica, sans-serif;
@@ -497,6 +498,7 @@ figcaption {
 .room-pubs    { --room: var(--room-pubs); }
 .room-vinted  { --room: var(--room-vinted); }
 .room-supermacs { --room: var(--room-supermacs); }
+.room-sound   { --room: var(--room-sound); }
 
 
 /* ---------- 8. Home page ---------- */
@@ -1520,6 +1522,8 @@ main {
 .room-vinted  { --shape: polygon(0 0, 32% 0, 50% 58%, 68% 0, 100% 0, 62% 100%, 38% 100%); }
 /* A sail over a hull, like the Supermac’s concept’s app mark */
 .room-supermacs { --shape: polygon(40% 0, 90% 66%, 0 66%, 0 74%, 100% 74%, 82% 100%, 18% 100%, 0 74%, 0 66%); }
+/* A dinner plate, seen from the side */
+.room-sound   { --shape: ellipse(50% 32%); }
 
 .discipline-list li::before,
 .status::before {
@@ -1729,6 +1733,7 @@ body:not(.art-page) .site-header::before {
 :root:has(main.room-pubs)   { --border-room: var(--room-pubs); }
 :root:has(main.room-vinted) { --border-room: var(--room-vinted); }
 :root:has(main.room-supermacs) { --border-room: var(--room-supermacs); }
+:root:has(main.room-sound) { --border-room: var(--room-sound); }
 
 /* Smaller blocks on phones */
 @media (max-width: 750px) {
@@ -1784,3 +1789,80 @@ body:not(.art-page) .site-header::before {
 .sw-s-bone    { --swatch: #fbf7f0; }
 .sw-s-bay     { --swatch: #24465a; }
 .sw-s-pitch   { --swatch: #1a1614; }
+
+
+/* ---------- 29. Audio: player, chapters and transcript ---------- */
+
+.listen {
+    max-width: var(--text-width);
+    margin: var(--space-5) 0;
+}
+
+.listen audio {
+    display: block;
+    width: 100%;
+}
+
+.listen-note {
+    margin-top: var(--space-2);
+    font-size: var(--step--1);
+    color: var(--color-muted);
+}
+
+.chapters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    list-style: none;
+    padding: 0;
+    margin: var(--space-3) 0 0;
+}
+
+.chapters .button {
+    padding: var(--space-2) var(--space-4);
+    min-height: 44px;
+    font: inherit;
+    font-size: var(--step--1);
+    font-weight: 700;
+}
+
+.chapters time {
+    margin-left: 0.15em;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+}
+
+/* The chapter that is playing now */
+.chapters .button[aria-current="true"] {
+    background-color: var(--color-button);
+    color: var(--color-on-action);
+}
+
+.transcript {
+    max-width: var(--text-width);
+    margin-top: var(--space-4);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface);
+}
+
+.transcript summary {
+    padding: var(--space-3) var(--space-4);
+    font-weight: 700;
+    color: var(--color-action);
+    cursor: pointer;
+}
+
+.transcript summary:hover {
+    color: var(--color-action-strong);
+}
+
+.transcript > div {
+    padding: 0 var(--space-4) var(--space-4);
+}
+
+/* Sound descriptions in the transcript, e.g. [fire crackles] */
+.transcript .sfx {
+    font-style: italic;
+    color: var(--color-muted);
+}
