@@ -98,6 +98,7 @@
     --room-pubs: #7a3b6e;     /* deep plum: a winter night out (12 Pubs Galway) */
     --room-vinted: #353c72;   /* indigo, the lead colour of the rebrand concept: 9.4:1 */
     --room-supermacs: #8e1f22; /* Hooker Red, the lead colour of the Supermac’s concept: 8.1:1 */
+    --room-essay: #9d1f5c;     /* raspberry: the “a few moments later” card (video essay). 6.9:1 */
     --room-sound: #5b4a8a;     /* dusk violet: a dinner table at night (Three Guys soundscape) */
 
     /* Type scale: ratio 1.25 from a 1.05rem body size */
@@ -499,6 +500,7 @@ figcaption {
 .room-vinted  { --room: var(--room-vinted); }
 .room-supermacs { --room: var(--room-supermacs); }
 .room-sound   { --room: var(--room-sound); }
+.room-essay   { --room: var(--room-essay); }
 
 
 /* ---------- 8. Home page ---------- */
@@ -1524,6 +1526,8 @@ main {
 .room-supermacs { --shape: polygon(40% 0, 90% 66%, 0 66%, 0 74%, 100% 74%, 82% 100%, 18% 100%, 0 74%, 0 66%); }
 /* A dinner plate, seen from the side */
 .room-sound   { --shape: ellipse(50% 32%); }
+/* A pause symbol: the video essay is about breaks */
+.room-essay   { --shape: polygon(0 0, 38% 0, 38% 100%, 62% 100%, 62% 0, 100% 0, 100% 100%, 0 100%); }
 
 .discipline-list li::before,
 .status::before {
@@ -1734,6 +1738,7 @@ body:not(.art-page) .site-header::before {
 :root:has(main.room-vinted) { --border-room: var(--room-vinted); }
 :root:has(main.room-supermacs) { --border-room: var(--room-supermacs); }
 :root:has(main.room-sound) { --border-room: var(--room-sound); }
+:root:has(main.room-essay) { --border-room: var(--room-essay); }
 
 /* Smaller blocks on phones */
 @media (max-width: 750px) {
@@ -1865,4 +1870,19 @@ body:not(.art-page) .site-header::before {
 .transcript .sfx {
     font-style: italic;
     color: var(--color-muted);
+}
+
+
+/* ---------- 30. Two stills side by side (Art page) ---------- */
+
+.stills {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2);
+}
+
+.stills img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-sm);
 }

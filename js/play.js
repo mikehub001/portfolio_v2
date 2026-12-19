@@ -41,7 +41,7 @@
     var SHAPES = {
         hotel: "square", podcast: "circle", video: "triangle", aran: "diamond",
         maze: "cross", gone: "star", yikes: "hexagon", pubs: "pentagon",
-        vinted: "vee", supermacs: "sail", sound: "plate"
+        vinted: "vee", supermacs: "sail", sound: "plate", essay: "pause"
     };
 
     // ---------- Small helpers ----------
@@ -148,6 +148,10 @@
             var t = size / 3;
             ctx.rect(x + t, y, t, size);
             ctx.rect(x, y + t, size, t);
+        } else if (shape === "pause") {
+            // Two bars, matching the video essay room's clip-path
+            ctx.rect(x, y, size * 0.38, size);
+            ctx.rect(x + size * 0.62, y, size * 0.38, size);
         } else if (shape === "plate") {
             // A dinner plate seen from the side, matching the sound room's clip-path
             ctx.ellipse(cx, cy, r, r * 0.64, 0, 0, Math.PI * 2);
